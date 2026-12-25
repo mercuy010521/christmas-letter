@@ -32,9 +32,13 @@ body.st-tree .fade-tree{opacity:1;pointer-events:auto!important}
 #boot p{font-size:13px;letter-spacing:.16em;color:#e6daf8}
 #boot button{margin-top:14px;padding:8px 20px;border-radius:99px;background:rgba(196,158,255,.2);border:1px solid rgba(214,184,255,.5);color:#f4ecff;display:none}
 
-/* Act 1: Envelope Hint */
+/* Act 1: Top Envelope Greeting (First Glance!) + Bottom Quiet Hint */
+#envHeader{position:fixed;left:50%;top:max(10vh,calc(env(safe-area-inset-top) + 52px));transform:translateX(-50%);text-align:center;width:min(90vw,520px);pointer-events:none;transition:opacity .75s ease,transform .75s ease}
+#envHeader .kicker{font:italic 11px/1 Georgia,serif;letter-spacing:.34em;color:rgba(244,216,158,.72);margin-bottom:8px;text-transform:uppercase}
+#envHeader .to{font:400 clamp(21px,3.2vw,30px)/1.45 "LXGW WenKai","Kaiti SC","STKaiti","PingFang SC","Hiragino Sans GB","Microsoft YaHei",serif;letter-spacing:.2em;color:#f6efff;text-shadow:0 0 24px rgba(196,152,255,.72),0 0 54px rgba(154,110,255,.38)}
+#envHeader .line{width:110px;height:1px;margin:10px auto 0;background:linear-gradient(90deg,transparent,rgba(246,216,158,.65),transparent)}
+body:not(.st-env) #envHeader{opacity:0;transform:translate(-50%,-16px);pointer-events:none}
 #envHint{position:fixed;left:50%;bottom:max(42px,calc(env(safe-area-inset-bottom) + 32px));transform:translateX(-50%);text-align:center;transition:opacity .7s ease,transform .7s ease;width:min(90vw,440px)}
-#envHint .to{font-size:15px;letter-spacing:.2em;color:#efe4ff;text-shadow:0 0 22px rgba(190,145,255,.6);margin-bottom:6px;font-weight:500}
 #envHint .sub{font-size:12px;letter-spacing:.18em;color:rgba(226,214,248,.76);animation:breathe 2.6s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:.52}50%{opacity:1}}
 body:not(.st-env) #envHint{opacity:0;transform:translate(-50%,14px);pointer-events:none}
@@ -43,7 +47,7 @@ body:not(.st-env) #envHint{opacity:0;transform:translate(-50%,14px);pointer-even
 #quoteCurtain{position:fixed;inset:0;z-index:26;background:radial-gradient(circle at 50% 48%,rgba(14,8,30,.94),rgba(2,1,8,.99) 76%);display:grid;place-items:center;padding:32px;opacity:0;pointer-events:none;transition:opacity 1.55s ease}
 body.st-quote #quoteCurtain,body.q-curtain #quoteCurtain{opacity:1;pointer-events:auto}
 #quoteWrap{max-width:min(92vw,780px);text-align:center}
-#quoteText{font:300 clamp(19px,3.2vw,28px)/1.95 "Songti SC","STSong","Noto Serif SC",Georgia,serif;letter-spacing:.15em;color:#f4ecff;text-shadow:0 0 28px rgba(196,152,255,.68),0 0 68px rgba(145,110,255,.42);opacity:0;filter:blur(12px);transform:translateY(16px);transition:opacity 2.2s ease,transform 2.2s ease,filter 2.2s ease}
+#quoteText{font:400 clamp(19px,3.2vw,28px)/1.95 "LXGW WenKai","Kaiti SC","STKaiti","PingFang SC","Hiragino Sans GB","Microsoft YaHei",serif;letter-spacing:.15em;color:#f4ecff;text-shadow:0 0 28px rgba(196,152,255,.68),0 0 68px rgba(145,110,255,.42);opacity:0;filter:blur(12px);transform:translateY(16px);transition:opacity 2.2s ease,transform 2.2s ease,filter 2.2s ease}
 body.q-show #quoteText{opacity:1;filter:blur(0);transform:translateY(0)}
 #quoteSub{margin-top:24px;font-size:11.5px;letter-spacing:.26em;color:rgba(218,196,255,.52);opacity:0;transition:opacity 1.5s ease 1.35s}
 body.q-show #quoteSub{opacity:1}
@@ -79,10 +83,31 @@ body.st-whale #whaleTip{opacity:1}
 /* Bottom Left: Music + Hand Gestures (Desktop / iPad / iPhone) */
 #left{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-start;gap:8px;z-index:25}
 #left .row{display:flex;align-items:center;gap:8px}
-#cam{width:118px;aspect-ratio:4/3;max-height:132px;border-radius:14px;overflow:hidden;position:relative;display:none;border:1px solid rgba(212,182,255,.45);box-shadow:0 10px 26px rgba(0,0,0,.55);background:#050410}
+/* Couture Royal-Amethyst & Gold Magic-Mirror Hand-Tracking Frame */
+#cam{width:128px;aspect-ratio:4/3;max-height:138px;border-radius:18px;overflow:hidden;position:relative;display:none;padding:3px;background:linear-gradient(135deg,rgba(246,216,154,.78),rgba(166,112,255,.72),rgba(244,186,232,.66));box-shadow:0 12px 32px rgba(0,0,0,.62),0 0 22px rgba(174,122,255,.36),inset 0 0 12px rgba(255,244,218,.28);transition:box-shadow .35s ease,transform .35s ease}
 #cam.show{display:block}
+#cam.detected{box-shadow:0 12px 34px rgba(0,0,0,.62),0 0 28px rgba(246,214,152,.62),0 0 44px rgba(176,120,255,.55);animation:camPulse 2.4s ease-in-out infinite}
+@keyframes camPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+#cam .cam-in{position:relative;width:100%;height:100%;border-radius:15px;overflow:hidden;background:#070414;box-shadow:inset 0 0 16px rgba(10,4,24,.75)}
+#cam .cam-in::after{content:'';position:absolute;inset:4px;border-radius:11px;border:1px solid rgba(248,224,174,.34);pointer-events:none;z-index:3}
+#cam .c-star{position:absolute;z-index:4;font-size:8px;line-height:1;color:rgba(248,224,168,.88);text-shadow:0 0 8px rgba(248,220,156,.9);pointer-events:none}
+#cam .c-tl{top:6px;left:7px}#cam .c-tr{top:6px;right:7px}#cam .c-bl{bottom:6px;left:7px}#cam .c-br{bottom:6px;right:7px}
 #cam video,#cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-#cam .tag{position:absolute;left:6px;bottom:5px;font-size:10px;padding:1px 6px;border-radius:99px;background:rgba(8,6,20,.76);color:#e6d6ff;letter-spacing:.05em}
+#cam .tag{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);z-index:4;font-size:9.5px;padding:1.5px 8px;border-radius:99px;background:rgba(10,6,24,.74);border:1px solid rgba(226,200,255,.32);color:#f2e6ff;letter-spacing:.08em;white-space:nowrap}
+
+/* Ethereal Editorial Starlight Whispers (Golden-Ratio Symmetrical Zones, Crisp Fast Reveal, Zero Double-Overlap) */
+#whisperLayer{position:fixed;inset:0;z-index:16;pointer-events:none;overflow:hidden;transition:opacity .5s ease}
+body:not(.st-tree) #whisperLayer,body.has-focus #whisperLayer{opacity:0}
+.wsp{position:fixed;max-width:min(28vw,300px);pointer-events:none;white-space:pre-line;font:400 15px/1.95 "LXGW WenKai","Kaiti SC","STKaiti","PingFang SC","Hiragino Sans GB","Microsoft YaHei",serif;letter-spacing:.15em;color:rgba(252,248,255,.96);text-shadow:0 0 18px rgba(186,142,255,.68),0 2px 16px rgba(4,2,14,.98),0 0 6px rgba(8,4,20,.96);opacity:0;filter:blur(6px);transform:translate(-50%,-50%) translateY(9px);transition:opacity .85s cubic-bezier(.22,1,.36,1),filter .85s cubic-bezier(.22,1,.36,1),transform 1.1s cubic-bezier(.22,1,.36,1);text-align:center}
+.wsp::before{content:'✦';display:block;font-size:9px;color:rgba(246,216,158,.78);margin-bottom:6px;letter-spacing:0}
+.wsp::after{content:'';display:block;width:36px;height:1px;margin:9px auto 0;background:linear-gradient(90deg,transparent,rgba(232,208,255,.52),transparent)}
+.wsp.on{opacity:1;filter:blur(0);transform:translate(-50%,-50%) translateY(0)}
+.wsp.out{opacity:0;filter:blur(5px);transform:translate(-50%,-50%) translateY(-8px);transition:opacity .55s ease,filter .55s ease,transform .55s ease}
+.wsp.fw{color:#fff9ee;text-shadow:0 0 20px rgba(255,218,162,.78),0 2px 16px rgba(6,2,16,.98)}
+.wsp.fw::after{background:linear-gradient(90deg,transparent,rgba(248,218,158,.62),transparent)}
+@media(max-width:980px) and (min-height:541px){.wsp{max-width:min(76vw,440px);font-size:14.5px}}
+@media(max-width:640px) and (min-height:541px){.wsp{max-width:min(82vw,310px);font-size:12.5px;line-height:1.68;letter-spacing:.1em}.wsp::before{margin-bottom:3px}.wsp::after{margin-top:6px;width:28px}}
+@media(max-height:540px) and (orientation:landscape){.wsp{max-width:min(26vw,220px);font-size:11.5px;line-height:1.65;letter-spacing:.1em}.wsp::after{width:24px;margin-top:5px}}
 #bMusic{height:38px;padding:0 13px;border-radius:99px;display:flex;align-items:center;gap:8px;font-size:12px;color:#f0e6ff;max-width:190px}
 #bMusic .mname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .eq{display:flex;align-items:flex-end;gap:2px;height:12px;width:12px;flex:none}
@@ -113,6 +138,9 @@ body.has-focus #sigbox{opacity:0!important}
 .btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;transition:transform .18s,background .18s,border-color .18s;position:relative}
 .btn:hover{transform:translateY(-1px);border-color:rgba(255,218,158,.65)}
 .btn:active{transform:scale(.94)}
+#bMeteor{border-color:rgba(216,198,255,.42)}
+#bFire{border-color:rgba(246,216,162,.42)}
+#bMeteor:hover,#bFire:hover{border-color:rgba(252,226,174,.86);box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(210,170,255,.42)}
 .btn.on{background:rgba(255,198,118,.34);border-color:#ffd78a;color:#fff8e6}
 .btn.dim{opacity:.55}
 .btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
@@ -129,7 +157,7 @@ body.has-focus #sigbox{opacity:0!important}
 .al-pill:hover{transform:translateY(-1px);border-color:rgba(244,228,255,.78)}
 .al-pill.alt{background:rgba(255,255,255,.07);border-color:rgba(220,198,255,.26)}
 #albumBox h3{font:400 15px/1 "Songti SC","STSong",Georgia,serif;color:#efe6ff;letter-spacing:.22em;opacity:.92}
-#albumLetter{padding:4px 8px 18px;text-align:center;font:300 15px/2.05 "Songti SC","STSong",Georgia,serif;color:rgba(244,236,255,.92);white-space:pre-wrap;letter-spacing:.08em;position:relative}
+#albumLetter{padding:4px 8px 18px;text-align:center;font:400 15.5px/2.05 "LXGW WenKai","Kaiti SC","STKaiti","PingFang SC","Hiragino Sans GB","Microsoft YaHei",serif;color:rgba(244,236,255,.92);white-space:pre-wrap;letter-spacing:.08em;position:relative}
 #albumLetter::after{content:'';display:block;width:44%;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,rgba(216,188,255,.35),transparent)}
 #albumLetter .sig{margin-top:10px;color:rgba(206,178,255,.78);font:italic 13px Georgia,serif;letter-spacing:.1em}
 #albumGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -154,7 +182,7 @@ body.has-focus #lyricsBar{opacity:0!important}
 #lyrEn,#lyrZh{transition:opacity .45s ease,transform .45s ease}
 #lyricsBar.swap #lyrEn,#lyricsBar.swap #lyrZh{opacity:0;transform:translateY(5px)}
 #lyrEn{font:italic 400 13.5px/1.4 Georgia,serif;color:rgba(244,234,255,.88);letter-spacing:.08em;text-shadow:0 0 18px rgba(186,142,255,.7)}
-#lyrZh{font-size:11.5px;color:rgba(214,194,248,.68);letter-spacing:.14em;margin-top:2px;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+#lyrZh{font:400 12px/1.5 "LXGW WenKai","Kaiti SC","STKaiti","PingFang SC","Microsoft YaHei",serif;color:rgba(218,200,250,.76);letter-spacing:.14em;margin-top:2px;text-shadow:0 1px 10px rgba(0,0,0,.92)}
 
 /* Customize Drawer */
 #drawerMask{position:fixed;inset:0;z-index:45;background:rgba(2,4,12,.58);opacity:0;pointer-events:none;transition:opacity .28s}
@@ -202,7 +230,7 @@ body.has-focus #lyricsBar{opacity:0!important}
  #cam{width:92px;max-height:118px}
  #sigbox{width:min(66vw,248px);bottom:max(58px,calc(env(safe-area-inset-bottom) + 50px))}
  #wl{display:none}
- #lyricsBar{bottom:max(112px,calc(env(safe-area-inset-bottom) + 104px));width:min(82vw,310px)}
+ #lyricsBar{bottom:max(112px,calc(env(safe-area-inset-bottom) + 104px));width:min(74vw,270px)}
  #lyrEn{font-size:12px}#lyrZh{font-size:10.5px}
 }
 /* Phone & Small Tablet Landscape (short viewport height: ZERO tree overlap!) */
@@ -212,7 +240,8 @@ body.has-focus #lyricsBar{opacity:0!important}
  #camBar{top:max(8px,env(safe-area-inset-top));padding:3px;gap:2px;max-width:calc(100vw - 290px)}
  #camBar button{padding:3px 8px;font-size:10.5px}
  #bCustomTop{top:max(8px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));padding:5px 10px;font-size:11px}
- #envHint{bottom:max(12px,env(safe-area-inset-bottom))}#envHint .to{font-size:13px;margin-bottom:2px}#envHint .sub{font-size:10.5px}
+ #envHeader{top:max(14px,env(safe-area-inset-top))}#envHeader .kicker{display:none}#envHeader .to{font-size:18px;letter-spacing:.18em}#envHeader .line{margin-top:5px;width:76px}
+ #envHint{bottom:max(12px,env(safe-area-inset-bottom))}#envHint .sub{font-size:10.5px}
  #quoteText{font-size:clamp(16px,2.8vw,22px);line-height:1.7}#quoteSub{margin-top:14px;font-size:10.5px}
  #whaleTip{bottom:max(10px,env(safe-area-inset-bottom));font-size:11px}
  #sigbox{width:min(25vw,196px);bottom:max(4px,env(safe-area-inset-bottom))}
@@ -235,13 +264,14 @@ body.has-focus #lyricsBar{opacity:0!important}
 </head>
 <body class="st-env">
 <div id="boot"><div><div class="ring"></div><p id="bootTxt">正在点亮星海来信…</p><button id="bootRetry" onclick="location.reload()">重新加载</button></div></div>
+<div id="whisperLayer"></div>
 <div id="app"></div>
 <div id="quoteCurtain"><div id="quoteWrap"><div id="quoteText"></div><div id="quoteSub">轻触屏幕可提前唤醒星鲸</div></div></div>
 <div id="whaleTip">✦ 星鲸游过银河 · 正在化作你的圣诞树 ✦</div>
 <div id="albumModal"><div id="albumBox"><div class="hd"><h3>✦ 圣诞回忆相册</h3><div class="hd-acts"><button class="al-pill" id="alAdd">+ 添加照片</button><button class="al-pill alt" id="alPlay">▶ 幻灯片放映</button><button class="xbtn" id="alClose">✕</button></div></div><div id="albumLetter"></div><div id="albumGrid"></div></div></div>
 <div id="toast"></div>
 <div id="errbar"><span id="errtxt"></span><button id="errx">关闭</button></div>
-<script id="data">window.__TREE_DATA__ = /*TREE_DATA*/{"isGiftMode":false,"senderName":"远方的朋友","recipientName":"你","quote":"听说宇宙里有一颗星星，是专门为你而亮的。","blessing":"岁末将至，敬颂冬绥。\n把这一年里最温柔的瞬间封进这封信里，\n愿这只游过星海的鲸，把所有好运与温柔都带给你。","photos":[],"musicIndex":0,"musicData":null}/*END*/;
+<script id="data">window.__TREE_DATA__ = /*TREE_DATA*/{"isGiftMode":false,"senderName":"","recipientName":"","quote":"听说宇宙里有一颗星星，是专门为你而亮的。","blessing":"所有的节日不是为了礼物，\n而是提醒大家不要忘了爱与被爱。\n愿这个冬夜的雪与星光，\n陪你温柔地迎接新的一年。","whispers":[],"photos":[],"musicIndex":0,"musicData":null}/*END*/;
 setTimeout(()=>{const b=document.getElementById('boot');if(b&&!b.classList.contains('hide')){document.getElementById('bootTxt').textContent='网络加载较慢，请检查网络后重试';document.getElementById('bootRetry').style.display='inline-block'}},12000);
 </script>
 <script type="module">
@@ -251,9 +281,62 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 
-const D=Object.assign({isGiftMode:false,senderName:'远方的朋友',recipientName:'你',quote:'听说宇宙里有一颗星星，是专门为你而亮的。',blessing:'岁末将至，敬颂冬绥。\n把这一年里最温柔的瞬间封进这封信里，\n愿这只游过星海的鲸，把所有好运与温柔都带给你。',photos:[],musicIndex:0,musicData:null},window.__TREE_DATA__||{});
-D.photos??=[];
-const app=document.getElementById('app'),quoteCurtain=document.getElementById('quoteCurtain'),quoteText=document.getElementById('quoteText'),albumModal=document.getElementById('albumModal'),toastEl=document.getElementById('toast'),errbar=document.getElementById('errbar'),errtxt=document.getElementById('errtxt');
+const CORE_WHISPERS=[
+ '炉火熄灭，星夜展开，\n星星在窗口旋转，仿佛一首看得见的颂歌，\n慢慢地、慢慢地沉淀在黎明里。',
+ '小小的树，小小的、安静的圣诞树，\n你这么小，你更像一朵花。',
+ '我喜欢那些细微的停滞，\n雪落地之前，灯熄灭的瞬间，\n蝴蝶在傍晚合拢翅膀。',
+ '圣诞的每一片雪花，\n都是冬天的来信。',
+ '所有的节日不是为了礼物，\n而是提醒大家不要忘了爱与被爱。',
+ '雪花纷落一身，\n平安喜乐伴此晨。'
+];
+const DEF_WHISPERS=[
+ ...CORE_WHISPERS,
+ '流星掠过仙女座的边缘，\n替冬夜捎来一声安静的晚安。',
+ '有些浪漫不必声张，\n就像银河在黎明前缓慢地旋转。',
+ '落雪无声，\n却把整个十二月的温柔都悄悄铺满。',
+ '宇宙浪漫不止银河，\n冬夜温柔尽在今朝。',
+ '愿你抬头有星光，\n所遇皆温柔。',
+ '松枝缀满细碎星光，\n像把一整夜的好梦都收进了灯影里。',
+ '冬天之所以迷人，\n是因为连风里都藏着一点安静的诗意。',
+ '愿今夜的雪落得慢一点，\n让所有好心情都多停一会儿。',
+ '在漫长冬夜的尽头，\n总有一束光正穿过星海缓缓而来。',
+ '窗外是沉睡的群山与星河，\n窗内是刚刚好温热的冬日。',
+ '当第一颗流星划过紫色的天幕，\n整个冬天突然就有了声音。',
+ '群星落进树梢，\n把十二月点亮成一座安静的花园。',
+ '星光不必喧哗，\n照亮眼前这一小片夜空便已足够。',
+ '雪落下来的时候，\n世界会自动调轻所有的音量。',
+ '把这一年的风雪轻轻掸去，\n留下的都是亮晶晶的片刻。',
+ '银河在很远的地方发光，\n而今夜的风却近得刚好。',
+ '每一阵掠过树顶的星风，\n都像在替冬天写下一行温柔的注脚。',
+ '黎明尚未到来之前，\n这片紫色星空正是最柔软的时刻。',
+ '愿你眼里的光，\n比十二月的雪花还要清澈明亮。',
+ '时间在冬夜里走得很慢，\n慢到足以看清每一颗星星眨眼。',
+ '有些瞬间什么也不用说，\n光是一起看着落雪就已经很好。',
+ '夜色把喧嚣折叠起来，\n只剩下星尘、音乐和缓缓飘落的雪。',
+ '不必奔赴什么遥远的奇迹，\n今夜的星海本身就是一场盛大相遇。',
+ '愿冬日的寒意止步于窗外，\n而所有的柔和与光亮都留在身旁。',
+ '星河从不催促任何人，\n它只是安静地把夜空铺成浪漫的颜色。',
+ '当流星坠落进紫色的云海，\n连寂静都开始闪闪发光。',
+ '一片雪花落定的时间，\n足够让一个冬天变得值得记住。',
+ '灯火亮起的那一秒，\n所有的等待都有了温柔的回响。',
+ '愿这个冬天有雪可看，\n有歌可听，有星光落在肩头。',
+ '在零点的钟声之前，\n先把这一片安静的银河存进记忆里。',
+ '树顶的星光轻轻旋转，\n像在替即将到来的新岁提前引路。',
+ '风经过松针，星光经过窗台，\n美好总是在不经意间悄然抵达。',
+ '如果冬夜太长，\n那就让流星多划过几道亮晶晶的弧线。',
+ '所有细微而真挚的祝愿，\n都藏在今晚轻轻飘落的雪光里。',
+ '这一棵安静发光的小树，\n刚好足够照亮漫长冬夜的一角。',
+ '愿你在即将到来的新岁里，\n抬头见星海，落脚皆花开。',
+ '星尘绕着松枝一圈一圈地落下来，\n像冬天送出的最轻的一份礼物。',
+ '黎明前的夜空最深，\n却也最容易看见流星划过的轨迹。',
+ '愿所有未曾说出口的好运，\n都在这个圣诞夜悄悄向你靠近。',
+ '雪光映着紫色的云霞，\n把岁末最后一个夜晚衬得格外温柔。',
+ '静静听完这一首圣诞颂歌，\n愿往后的日子也像今晚一样轻盈。',
+ '星河长明，冬夜清欢，\n祝你在这个冬天，与无数美好不期而遇。'
+];
+const D=Object.assign({isGiftMode:false,senderName:'',recipientName:'',quote:'听说宇宙里有一颗星星，是专门为你而亮的。',blessing:'所有的节日不是为了礼物，\n而是提醒大家不要忘了爱与被爱。\n愿这个冬夜的雪与星光，\n陪你温柔地迎接新的一年。',whispers:[],photos:[],musicIndex:0,musicData:null},window.__TREE_DATA__||{});
+D.photos??=[];if(!Array.isArray(D.whispers))D.whispers=[];
+const app=document.getElementById('app'),whisperLayer=document.getElementById('whisperLayer'),quoteCurtain=document.getElementById('quoteCurtain'),quoteText=document.getElementById('quoteText'),albumModal=document.getElementById('albumModal'),toastEl=document.getElementById('toast'),errbar=document.getElementById('errbar'),errtxt=document.getElementById('errtxt');
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const mobile=isIOS||matchMedia('(pointer:coarse)').matches||innerWidth<720;
 const TAU=Math.PI*2,rnd=Math.random,clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,smooth=p=>p*p*(3-2*p);
@@ -265,7 +348,7 @@ const S={
  tStage:0,
  yaw:0,pitch:.05,vYaw:0,zoom:1,targetY:1.8,halo:0,haloT:0,explode:0,explodeT:0,
  camMode:'orbit',camPitchT:.05,camZoomT:1,camYT:1.8,camFovT:48,camManual:false,cinemaT:0,
- focus:null,slideshow:false,slideT:0,mx:0,my:0,baseDist:21,fsc:1,fwTimer:2.4,lastFov:46,lastBaub:-1
+ focus:null,slideshow:false,slideT:0,mx:0,my:0,baseDist:21,fsc:1,fwTimer:9.5,lastFov:46,lastBaub:-1
 };
 
 let toastTimer;
@@ -275,10 +358,11 @@ document.getElementById('errx').onclick=()=>errbar.classList.remove('show');
 addEventListener('error',e=>{if(e.message)showErr('运行异常：'+e.message)});
 addEventListener('unhandledrejection',e=>{const r=e.reason;showErr('加载异常：'+(r?.message||String(r||'未知错误')))});
 
-const TRACK_NAMES=['We Wish You a Merry Christmas','Silent Night','Jingle Bells','Last Christmas','纯交互风铃','静音','本地音乐'];
+const TRACK_NAMES=['Last Christmas','We Wish You a Merry Christmas','Silent Night','Jingle Bells','纯交互风铃','静音','本地音乐'];
 app.innerHTML=`
 <div id="handCursor"></div>
-<div id="envHint"><div class="to" id="envTo"></div><div class="sub">轻触火漆印章撕开信封 · 拖拽可 360° 旋转缩放赏鉴</div></div>
+<div id="envHeader"><div class="kicker">✦ Starlight Christmas Letter ✦</div><div class="to" id="envTo"></div><div class="line"></div></div>
+<div id="envHint"><div class="sub">轻触火漆印章撕开信封 · 拖拽可 360° 旋转缩放赏鉴</div></div>
 <div id="panel" class="glass fade-tree"><h1>Merry Christmas</h1><div id="cd"></div></div>
 <nav id="camBar" class="glass fade-tree" aria-label="多视角与相册">
  <button data-c="orbit" class="on">星河全景</button>
@@ -291,7 +375,7 @@ app.innerHTML=`
 </nav>
 <button id="bCustomTop" class="glass">${D.isGiftMode?'✦ 我也要写一封信':'✦ 写一封我的圣诞信'}</button>
 <div id="lyricsBar" class="fade-tree"><div id="lyrEn"></div><div id="lyrZh"></div></div>
-<div id="sigbox" class="fade-tree"><svg id="sig" viewBox="0 0 520 100"><text x="260" y="74" text-anchor="middle">Merry Christmas</text></svg><div id="wl">握拳聚成树 · 张掌炸星海 · 捏合翻看回忆 · 点击夜空放烟花</div></div>
+<div id="sigbox" class="fade-tree"><svg id="sig" viewBox="0 0 520 100"><text x="260" y="74" text-anchor="middle">Merry Christmas</text></svg><div id="wl">轻点飘浮照片翻看回忆 · 点击夜空唤起许愿流星</div></div>
 <div id="focusBar" class="glass">
  <button id="fPrev">‹ 上一张</button>
  <button id="fPlay">▶ 自动放映</button>
@@ -301,17 +385,17 @@ app.innerHTML=`
  <button id="fClose">✕ 收起</button>
 </div>
 <div id="left">
- <div id="cam"><video playsinline webkit-playsinline muted autoplay></video><canvas width="200" height="150"></canvas><span class="tag">手势追踪</span></div>
+ <div id="cam"><div class="cam-in"><video playsinline webkit-playsinline muted autoplay></video><canvas width="200" height="150"></canvas><span class="c-star c-tl">✦</span><span class="c-star c-tr">✦</span><span class="c-star c-bl">✦</span><span class="c-star c-br">✦</span><span class="tag">✦ 星海魔镜</span></div></div>
  <div class="row">
   <button id="bMusic" class="glass" title="切换音乐 / 导入本地歌曲"><span class="eq"><i></i><i></i><i></i></span><span class="mname" id="mName"></span></button>
   <button id="bHand" class="btn glass" title="开启摄像头手势控制（桌面/iPad/iPhone通用）"><svg viewBox="0 0 24 24"><path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-5.5a1.5 1.5 0 0 1 3 0V13m0-4.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4 14.5a1.5 1.5 0 0 1 2.5-1.6L7 14"/></svg></button>
   <span id="handBadge"></span>
  </div>
  <div id="menu" class="glass">
-  <button data-t="0">♪ We Wish You a Merry Christmas（经典默认）</button>
-  <button data-t="1">♪ Silent Night（静谧星夜）</button>
-  <button data-t="2">♪ Jingle Bells（欢快铃铛）</button>
-  <button data-t="3">♪ Last Christmas</button>
+  <button data-t="0">♪ Last Christmas（浪漫默认）</button>
+  <button data-t="1">♪ We Wish You a Merry Christmas</button>
+  <button data-t="2">♪ Silent Night（静谧星夜）</button>
+  <button data-t="3">♪ Jingle Bells（欢快铃铛）</button>
   <button data-t="4">✦ 纯交互风铃</button>
   <button data-t="5">✕ 静音</button>
   <button data-t="6">♫ 导入原唱歌曲（带人声 MP3/M4A）…</button>
@@ -319,7 +403,8 @@ app.innerHTML=`
 </div>
 <div id="right" class="fade-tree">
  <button id="bAlbum" class="btn glass" title="打开回忆相册与祝福信"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg></button>
- <button id="bFire" class="btn glass" title="放一朵浪漫金柳烟花"><svg viewBox="0 0 24 24"><path d="M12 2v5M12 17v5M2 12h5M17 12h5M4.9 4.9l3.5 3.5M15.6 15.6l3.5 3.5M19.1 4.9l-3.5 3.5M8.4 15.6l-3.5 3.5"/></svg></button>
+ <button id="bMeteor" class="btn glass" title="召唤精致流星雨"><svg viewBox="0 0 24 24"><path d="M18.5 4.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z"/><path d="M15.2 8.8L4.5 19.5"/><path d="M10.8 8.2L5.5 13.5" opacity=".65"/></svg></button>
+ <button id="bFire" class="btn glass" title="手动绽放精致烟花"><svg viewBox="0 0 24 24"><path d="M12 2.5v4.5M12 17v4.5M2.5 12H7M17 12h4.5M5.2 5.2l3.2 3.2M15.6 15.6l3.2 3.2M18.8 5.2l-3.2 3.2M8.4 15.6l-3.2 3.2"/></svg></button>
  <button id="bFull" class="btn glass" title="全屏沉浸观看"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
  <button id="bReplay" class="btn glass" title="重新拆开信封"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
  <button id="bCustom" class="btn glass" title="定制照片与导出"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>
@@ -328,11 +413,12 @@ app.innerHTML=`
 <aside id="drawer">
  <h2><span>✦ 定制圣诞来信与回忆相册</span><button class="xbtn" id="dClose">✕</button></h2>
  <div class="row2">
-  <div class="fld"><label>收信人</label><input id="inRecip" maxlength="16" placeholder="例如：亲爱的你"></div>
+  <div class="fld"><label>收信人</label><input id="inRecip" maxlength="16" placeholder="例如：TA 的名字（可留空）"></div>
   <div class="fld"><label>写信人署名</label><input id="inSender" maxlength="16" placeholder="例如：你的名字"></div>
  </div>
  <div class="fld"><label>拆信后的星夜金句</label><input id="inQuote" maxlength="40" placeholder="听说宇宙里有一颗星星，是专门为你而亮的。"></div>
  <div class="fld"><label>相册里的长祝福信</label><textarea id="inBless" maxlength="300" placeholder="写下你想对 TA 说的话…"></textarea></div>
+ <div class="fld"><label>夜空慢浮寄语 / 流星彩蛋（空行分隔，留空使用内置 48 句）</label><textarea id="inWhispers" maxlength="1800" placeholder="留空自动轮播内置 48 句浪漫冬夜诗句，也可空行分隔自定义…"></textarea></div>
  <div class="sec-hd"><span>环绕回忆照片（<b id="pCount">0</b> 张）</span><button id="bAddPhoto" class="pill-btn">+ 批量上传照片</button></div>
  <div id="pGrid"></div>
  <div id="expMusicWrap" style="display:none"><label class="exp-opt"><input id="ckMusic" type="checkbox" style="margin-top:2px"><span><b>一并打包本地音乐 Base64</b><br><span id="musicSizeTip">默认不打包以保持小体积；勾选后体积将膨胀约 1.33 倍。</span></span></label></div>
@@ -353,23 +439,23 @@ function tickCd(){
 }
 tickCd();setInterval(tickCd,1000);
 
-// ---------- Audio Engine (Project 1 Classic Default We Wish You a Merry Christmas + Synced Lyrics for All Songs!) ----------
+// ---------- Audio Engine (Warm Dreamy Last Christmas Default + Classic Christmas Library + Synced Lyrics!) ----------
 const SONGS=[
- // 0: We Wish You a Merry Christmas (classic beloved default!)
- {bt:.38,n:[[62,1,50],[67,1,55],[67,.5,0],[69,.5,0],[67,.5,0],[66,.5,0],[64,1,52],[64,1,0],[64,1,52],[69,1,57],[69,.5,0],[71,.5,0],[69,.5,0],[67,.5,0],[66,1,54],[62,1,0],[62,1,50],[71,1,59],[71,.5,0],[72,.5,0],[71,.5,0],[69,.5,0],[67,1,55],[64,1,0],[62,.5,50],[62,.5,0],[64,1,52],[69,1,57],[66,1,54],[67,2,55]]},
- // 1: Silent Night
- {bt:.48,n:[[67,1.5,48],[69,.5,0],[67,1,0],[64,3,48],[67,1.5,48],[69,.5,0],[67,1,0],[64,3,48],[74,2,55],[74,1,0],[71,3,55],[72,2,48],[72,1,0],[67,3,48],[69,2,53],[69,1,0],[72,1.5,53],[71,.5,0],[69,1,0],[67,1.5,48],[69,.5,0],[67,1,0],[64,3,48],[74,2,55],[74,1,0],[77,1.5,55],[74,.5,0],[71,1,0],[72,3,48],[76,3,48],[72,1.5,55],[67,.5,0],[64,1,0],[67,1.5,55],[65,.5,0],[62,1,0],[60,4,48]]},
- // 2: Jingle Bells
- {bt:.32,n:[[64,1,48],[64,1,0],[64,2,48],[64,1,48],[64,1,0],[64,2,48],[64,1,48],[67,1,55],[60,1.5,48],[62,.5,0],[64,4,48],[65,1,53],[65,1,0],[65,1.5,53],[65,.5,0],[65,1,53],[64,1,48],[64,1,0],[64,.5,0],[64,.5,0],[64,1,50],[62,1,0],[62,1,50],[64,1,0],[62,2,55],[67,2,55]]},
- // 3: Last Christmas
- {bt:.278,pad:true,n:[
+ // 0: Last Christmas (warm dreamy celesta + 80s synth chord pad + soft bass!)
+ {bt:.285,pad:true,n:[
   [79,3,48],[79,1,0],[77,2,48],[72,1,0],[79,1,45],[79,1,0],[81,1,0],[77,3,45],[0,3,0],
   [74,1,50],[74,1,0],[77,1,0],[77,1,0],[79,1,50],[76,3,0],[72,1,43],[74,1,0],[76,1,0],[74,3,43],[0,2,0],
   [81,2,48],[79,2,0],[74,1,48],[76,1,0],[77,1,45],[76,1,0],[74,3,45],[0,2,0],
   [76,1,50],[77,1,0],[76,1,0],[74,1,0],[72,1,50],[69,1,0],[67,2,43],[72,4,43],[0,4,0]
- ]}
+ ]},
+ // 1: We Wish You a Merry Christmas
+ {bt:.38,n:[[62,1,50],[67,1,55],[67,.5,0],[69,.5,0],[67,.5,0],[66,.5,0],[64,1,52],[64,1,0],[64,1,52],[69,1,57],[69,.5,0],[71,.5,0],[69,.5,0],[67,.5,0],[66,1,54],[62,1,0],[62,1,50],[71,1,59],[71,.5,0],[72,.5,0],[71,.5,0],[69,.5,0],[67,1,55],[64,1,0],[62,.5,50],[62,.5,0],[64,1,52],[69,1,57],[66,1,54],[67,2,55]]},
+ // 2: Silent Night
+ {bt:.48,n:[[67,1.5,48],[69,.5,0],[67,1,0],[64,3,48],[67,1.5,48],[69,.5,0],[67,1,0],[64,3,48],[74,2,55],[74,1,0],[71,3,55],[72,2,48],[72,1,0],[67,3,48],[69,2,53],[69,1,0],[72,1.5,53],[71,.5,0],[69,1,0],[67,1.5,48],[69,.5,0],[67,1,0],[64,3,48],[74,2,55],[74,1,0],[77,1.5,55],[74,.5,0],[71,1,0],[72,3,48],[76,3,48],[72,1.5,55],[67,.5,0],[64,1,0],[67,1.5,55],[65,.5,0],[62,1,0],[60,4,48]]},
+ // 3: Jingle Bells
+ {bt:.32,n:[[64,1,48],[64,1,0],[64,2,48],[64,1,48],[64,1,0],[64,2,48],[64,1,48],[67,1,55],[60,1.5,48],[62,.5,0],[64,4,48],[65,1,53],[65,1,0],[65,1.5,53],[65,.5,0],[65,1,53],[64,1,48],[64,1,0],[64,.5,0],[64,.5,0],[64,1,50],[62,1,0],[62,1,50],[64,1,0],[62,2,55],[67,2,55]]}
 ];
-const PENTA=[0,2,4,7,9],MBOX=[[1,1],[2,.34],[3,.12],[4,.04]],BELL=[[1,1],[2.01,.44],[3.1,.2]];
+const PENTA=[0,2,4,7,9],MBOX=[[1,1],[2,.28],[3,.08]],BELL=[[1,1],[2,.22],[3,.06]];
 let ac,an,fd,master,bgmGain,reverbIn,noiseBuf=null,bgmReady=false,audioEl=null,audioSrc=null,localFile=null,localName='本地音乐';
 const seq={i:0,t:0},E={b:0,m:0,h:0};
 
@@ -402,17 +488,21 @@ function tone(m,t,vol,dec,parts,dest){
  for(const[r,a]of parts){const o=ac.createOscillator(),q=ac.createGain();o.frequency.value=hz(m)*r;q.gain.value=a;o.connect(q).connect(g);o.start(t);o.stop(t+dec+.06)}
 }
 function warmPad(bass,t){
- // Dreamy 80s romantic synth chord pad for Last Christmas (C, Am, Dm, G)
+ // Lush dreamy 80s warm analog pad + deep soft sub-bass foundation for Last Christmas (C, Am, Dm, G)
+ const sub=ac.createOscillator(),sg=ac.createGain();
+ sub.type='sine';sub.frequency.value=hz(bass);
+ sg.gain.setValueAtTime(.0001,t);sg.gain.linearRampToValueAtTime(.11,t+.09);sg.gain.exponentialRampToValueAtTime(.0001,t+1.85);
+ sub.connect(sg).connect(bgmGain);sub.start(t);sub.stop(t+1.9);
  const triad=bass===45?[0,3,7,12]:bass===50?[0,3,7,10]:[0,4,7,12];
  for(const iv of triad){
   const o=ac.createOscillator(),g=ac.createGain(),lp=ac.createBiquadFilter();
-  o.type='triangle';o.frequency.value=hz(bass+12+iv);lp.type='lowpass';lp.frequency.value=920;
-  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.045,t+.14);g.gain.exponentialRampToValueAtTime(.0001,t+1.65);
-  o.connect(lp).connect(g).connect(bgmGain);o.start(t);o.stop(t+1.7);
+  o.type='triangle';o.frequency.value=hz(bass+12+iv);lp.type='lowpass';lp.frequency.value=840;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.052,t+.16);g.gain.exponentialRampToValueAtTime(.0001,t+1.95);
+  o.connect(lp).connect(g).connect(bgmGain);o.start(t);o.stop(t+2.0);
  }
 }
 let lastChime=0;
-function chime(k,vol=.12){if(!ac||D.musicIndex===5||ac.currentTime-lastChime<.07)return;lastChime=ac.currentTime;tone(72+PENTA[k%5]+(k%3?0:12),ac.currentTime,vol,1.9,BELL,master)}
+function chime(k,vol=.055){if(!ac||D.musicIndex===5||ac.currentTime-lastChime<.10)return;lastChime=ac.currentTime;tone(72+PENTA[k%5],ac.currentTime,vol,1.4,MBOX,reverbIn)}
 function playPaperOpen(){
  initAudio();if(!ac||D.musicIndex===5)return;
  const t=ac.currentTime;
@@ -439,52 +529,45 @@ function playWhaleChime(){
 function playFireworkPop(big=false){
  if(!ac||!noiseBuf||D.musicIndex===5||ac.state!=='running')return;
  const t=ac.currentTime;
- // 1. Deep resonant pyrotechnic bass thump (zero buffer allocation!)
+ // Warm, soft, distant pyrotechnic bloom (never harsh, never clashes with the BGM!)
  const sub=ac.createOscillator(),sg=ac.createGain();
- sub.type='sine';sub.frequency.setValueAtTime(big?118:145,t);sub.frequency.exponentialRampToValueAtTime(34,t+(big?.36:.22));
- sg.gain.setValueAtTime(big?.24:.12,t);sg.gain.exponentialRampToValueAtTime(.0001,t+(big?.40:.24));
- sub.connect(sg).connect(master);sub.start(t);sub.stop(t+.42);
- // 2. Warm filtered air bloom + shimmering crackle tail using pre-baked noiseBuf!
+ sub.type='sine';sub.frequency.setValueAtTime(big?96:116,t);sub.frequency.exponentialRampToValueAtTime(32,t+(big?.38:.24));
+ sg.gain.setValueAtTime(big?.18:.10,t);sg.gain.exponentialRampToValueAtTime(.0001,t+(big?.42:.26));
+ sub.connect(sg).connect(master);sub.start(t);sub.stop(t+.44);
  const src=ac.createBufferSource();src.buffer=noiseBuf;
- const flt=ac.createBiquadFilter();flt.type='bandpass';flt.frequency.setValueAtTime(big?980:1200,t);flt.frequency.exponentialRampToValueAtTime(340,t+(big?.58:.32));flt.Q.value=.75;
- const g=ac.createGain();g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(big?.22:.11,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+(big?.66:.36));
- src.connect(flt).connect(g).connect(reverbIn);src.start(t,rnd()*.2,big?.7:.4);
+ const flt=ac.createBiquadFilter();flt.type='lowpass';flt.frequency.setValueAtTime(big?680:780,t);flt.frequency.exponentialRampToValueAtTime(200,t+(big?.62:.36));
+ const g=ac.createGain();g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(big?.16:.09,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+(big?.68:.38));
+ src.connect(flt).connect(g).connect(reverbIn);src.start(t,rnd()*.2,big?.72:.42);
 }
-function playRocketLaunch(){
- if(!ac||!noiseBuf||D.musicIndex===5||ac.state!=='running')return;
- const t=ac.currentTime,src=ac.createBufferSource();src.buffer=noiseBuf;
- const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.setValueAtTime(1100,t);bp.frequency.exponentialRampToValueAtTime(2800,t+.42);bp.Q.value=3.2;
- const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.045,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+.48);
- src.connect(bp).connect(g).connect(master);src.start(t,rnd()*.3,.5);
-}
+function playRocketLaunch(){}
 const lyricsBar=$('#lyricsBar'),lyrEn=$('#lyrEn'),lyrZh=$('#lyrZh');
 const SONG_LYRICS=[
- // 0: We Wish You a Merry Christmas
+ // 0: Last Christmas (Default)
+ [
+  [0,'Last Christmas, I gave you my heart','去年圣诞，满天星光落在雪夜里'],
+  [9,'But the very next day, you gave it away','冬夜微凉，旧日时光化作缓缓星尘'],
+  [20,'This year, to save me from tears','今年冬夜，愿灯火与星河温柔相伴'],
+  [29,"I'll give it to someone special",'Merry Christmas · 愿所有美好如期而至']
+ ],
+ // 1: We Wish You a Merry Christmas
  [
   [0,'We wish you a Merry Christmas','祝你 2026 圣诞快乐，岁岁安澜'],
   [8,'We wish you a Merry Christmas','愿满天星河与温柔，都落进你眼眸'],
   [16,'We wish you a Merry Christmas','愿所有美好与惊喜，如期而至'],
   [24,'And a Happy New Year · 2026','新岁将启，万事胜意，所愿皆成真']
  ],
- // 1: Silent Night
+ // 2: Silent Night
  [
   [0,'Silent night, holy night','平安夜，圣善夜，万籁静谧'],
   [8,'All is calm, all is bright','银河璀璨，紫罗兰星光温柔洒满人间'],
   [16,'Sleep in heavenly peace','愿你今夜好梦，被宇宙温柔相拥'],
   [26,'Merry Christmas 2026 · Starlight Peace','2026 圣诞快乐 · 岁末清欢']
  ],
- // 2: Jingle Bells
+ // 3: Jingle Bells
  [
   [0,'Jingle bells, jingle bells, jingle all the way','铃儿响叮当，星尘随风轻舞飞扬'],
   [11,'Oh what fun it is to ride in a starry winter night','奔赴这场浪漫的紫色银河冬夜之约'],
   [20,'Merry Christmas · Wishing you endless joy','愿欢笑与好运，一整年都围绕着你']
- ],
- // 3: Last Christmas
- [
-  [0,'Last Christmas, I gave you my heart','去年圣诞，我将真心托付给你'],
-  [9,'But the very next day, you gave it away','可就在第二天，一切化作星尘'],
-  [20,'This year, to save me from tears','今年，为了不再落泪'],
-  [29,"I'll give it to someone special",'我要把它献给最特别的你']
  ]
 ];
 let lyrCur='',lyrSwapT;
@@ -637,7 +720,7 @@ function stopHands(){
  G.list=[];G.prevX=null;G.sx=G.sy=null;G.openHold=0;G.closeHold=0;G.hover=null;G.pinch=false;
  handCursor.classList.remove('show','pinch');
  G.stream?.getTracks().forEach(t=>t.stop());G.stream=null;vid.srcObject=null;
- cam.classList.remove('show');document.body.classList.remove('has-cam');if(G.state!=='na')setHandUI('off','');
+ cam.classList.remove('show','detected');document.body.classList.remove('has-cam');if(G.state!=='na')setHandUI('off','');
 }
 bHand.onclick=()=>{initAudio();if(G.state==='on')stopHands();else startHands()};
 
@@ -648,10 +731,11 @@ const today=()=>{const d=new Date(),p=v=>String(v).padStart(2,'0');return`${d.ge
 let rebuildPhotos=null,focusByIndex=null,startSlideshow=null,presetThumbs=[];
 
 function syncTextUI(){
- $('#envTo').textContent=D.recipientName?`致亲爱的 ${D.recipientName}`:'一封来自宇宙星海的信';
+ $('#envTo').textContent=D.recipientName?`To ${D.recipientName}`:'2026 圣诞快乐';
  quoteText.textContent=D.quote||'听说宇宙里有一颗星星，是专门为你而亮的。';
  $('#inRecip').value=D.recipientName||'';$('#inSender').value=D.senderName||'';
  $('#inQuote').value=D.quote||'';$('#inBless').value=D.blessing||'';
+ $('#inWhispers').value=(D.whispers||[]).join('\n\n');
 }
 function renderPhotoGrid(){
  $('#pCount').textContent=D.photos.length;
@@ -660,7 +744,7 @@ function renderPhotoGrid(){
 }
 function renderAlbumGrid(){
  const ltr=document.getElementById('albumLetter'),grid=document.getElementById('albumGrid');
- const head=D.recipientName?`亲爱的 ${D.recipientName}：\n`:'见字如晤：\n';
+ const head=D.recipientName?`To ${D.recipientName}：\n`:'Merry Christmas：\n';
  ltr.innerHTML=`${(head+(D.blessing||'')).replace(/</g,'&lt;')}<div class="sig">${D.senderName?`— ${D.senderName.replace(/</g,'&lt;')}`:'— 2026 Merry Christmas'}</div>`;
  const hasUser=D.photos.length>0,list=hasUser?D.photos:presetThumbs;
  grid.innerHTML=list.map((p,i)=>`<div class="acard" data-idx="${i}">${hasUser?`<button class="adel" data-adel="${i}" title="移除">×</button>`:''}<img src="${p.dataUrl}"><div class="meta"><div class="cap">${(p.caption||'2026 圣诞快乐').replace(/</g,'&lt;')}</div><div class="dt">${(p.date||'2026.12.25').replace(/</g,'&lt;')}</div></div></div>`).join('')
@@ -682,14 +766,17 @@ async function addPhotoFiles(files){
  for(const f of files){
   if(!f.type.startsWith('image/'))continue;
   const u=URL.createObjectURL(f);let img;try{img=await loadImg(u)}catch{URL.revokeObjectURL(u);continue}
-  const c=canvasOf(420,420),s=Math.min(img.width,img.height);
-  c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,420,420);URL.revokeObjectURL(u);
-  D.photos.push({dataUrl:c.toDataURL(FMT,.74),caption:'冬日里的温暖瞬间',date:today()});added++;
+  // Preserve natural photo aspect ratio (no crude square-cropping!) while compressing cleanly to <=560px long edge
+  const maxSide=560,sc=Math.min(1,maxSide/Math.max(img.width,img.height));
+  const w=Math.max(120,Math.round(img.width*sc)),h=Math.max(120,Math.round(img.height*sc));
+  const c=canvasOf(w,h);
+  c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);
+  D.photos.push({dataUrl:c.toDataURL(FMT,.78),caption:'冬日里的温暖瞬间',date:today()});added++;
  }
  if(added){
   renderPhotoGrid();if(albumModal.classList.contains('show'))renderAlbumGrid();
   await rebuildPhotos?.();
-  showToast(`✦ 已加入 ${added} 张照片到星海相册与圣诞树环绕轨道`,3200);
+  showToast(`✦ 已加入 ${added} 张原比例照片到星海相册与圣诞树环绕轨道`,3200);
  }
 }
 addEventListener('dragover',e=>{if(e.dataTransfer?.types?.includes('Files'))e.preventDefault()});
@@ -705,6 +792,7 @@ $('#inRecip').oninput=e=>{D.recipientName=e.target.value.trim();syncTextUI()};
 $('#inSender').oninput=e=>{D.senderName=e.target.value.trim();syncTextUI()};
 $('#inQuote').oninput=e=>{D.quote=e.target.value.trim();syncTextUI()};
 $('#inBless').oninput=e=>{D.blessing=e.target.value;syncTextUI()};
+$('#inWhispers').oninput=e=>{D.whispers=e.target.value.split(/\n{2,}/).map(s=>s.trim()).filter(Boolean);resetWhisperDeck?.()};
 $('#bAddPhoto').onclick=()=>$('#fPhoto').click();
 $('#fPhoto').onchange=e=>{const files=[...e.target.files];e.target.value='';addPhotoFiles(files)};
 pGrid.oninput=e=>{
@@ -716,7 +804,7 @@ pGrid.onclick=e=>{const del=e.target.dataset.del;if(del!=null){D.photos.splice(+
 $('#bExport').onclick=async()=>{
  const pack=$('#ckMusic')?.checked;let musicData=D.musicData||null;
  if(pack&&localFile)musicData=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(localFile)});
- const out={isGiftMode:true,senderName:D.senderName,recipientName:D.recipientName,quote:D.quote,blessing:D.blessing,photos:D.photos,musicIndex:D.musicIndex===6&&!pack?0:D.musicIndex,musicData:pack?musicData:null};
+ const out={isGiftMode:true,senderName:D.senderName,recipientName:D.recipientName,quote:D.quote,blessing:D.blessing,whispers:D.whispers,photos:D.photos,musicIndex:D.musicIndex===6&&!pack?0:D.musicIndex,musicData:pack?musicData:null};
  const clone=document.documentElement.cloneNode(true);
  clone.querySelector('body').className='st-env';clone.querySelector('#app').innerHTML='';
  clone.querySelector('#boot')?.classList.remove('hide');
@@ -757,13 +845,13 @@ const camera=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,.1,340);
 
 const composer=new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene,camera));
-const bloomPass=new UnrealBloomPass(new THREE.Vector2(Math.round(innerWidth*.65),Math.round(innerHeight*.65)),.40,.56,.78);
+const bloomPass=new UnrealBloomPass(new THREE.Vector2(Math.round(innerWidth*.65),Math.round(innerHeight*.65)),.35,.46,.80);
 composer.addPass(bloomPass);
 
 const SPARK_FRAG=`varying vec3 vC;varying float vA;void main(){
  vec2 uv=gl_PointCoord-.5;float r2=dot(uv,uv);if(r2>.25)discard;
- float core=exp(-r2*54.);float glow=exp(-r2*14.)*.42;
- gl_FragColor=vec4(vC*(1.+core*.48),(core+glow)*vA);
+ float core=exp(-r2*64.);float glow=exp(-r2*16.)*.32;
+ gl_FragColor=vec4(vC*(1.+core*.52),(core+glow)*vA);
 }`;
 const BOKEH_FRAG=`varying vec3 vC;varying float vA;void main(){
  vec2 uv=gl_PointCoord-.5;float r=length(uv);if(r>.5)discard;
@@ -1051,9 +1139,61 @@ function makeLetterCardTex(){
  drawSnowflake2D(g,72,H-72,18,'rgba(148,104,54,.55)',1.2);drawSnowflake2D(g,W-72,H-72,18,'rgba(148,104,54,.55)',1.2);
  g.textAlign='center';g.fillStyle='#522674';g.font='italic 46px Georgia,serif';g.fillText('Merry Christmas',W/2,152);
  g.fillStyle='#9e7026';g.font='22px Georgia,serif';g.fillText('✦   ❄   ✦',W/2,208);
- g.fillStyle='#361a50';g.font='28px "Songti SC","STSong",Georgia,serif';g.fillText('愿星海与温柔，如期而至',W/2,292);
+ g.fillStyle='#361a50';g.font='25px "Kaiti SC","STKaiti","PingFang SC",serif';g.fillText('圣诞的每一片雪花，都是冬天的来信',W/2,292);
  g.strokeStyle='rgba(130,88,162,.42)';g.beginPath();g.moveTo(160,342);g.lineTo(W-160,342);g.stroke();
- g.fillStyle='#684282';g.font='italic 20px Georgia,serif';g.fillText('A Starlight Letter For You',W/2,394);
+ g.fillStyle='#684282';g.font='italic 20px Georgia,serif';g.fillText('Winter Starlight · 2026',W/2,394);
+ return ctex(c);
+}
+function makeTicketTex(){
+ const c=canvasOf(520,240),g=c.getContext('2d'),W=520,H=240;
+ const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#2b1448');bg.addColorStop(.55,'#412066');bg.addColorStop(1,'#1e0d36');
+ g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.strokeStyle='rgba(246,216,154,.86)';g.lineWidth=3;g.strokeRect(12,12,W-24,H-24);
+ g.strokeStyle='rgba(218,188,255,.35)';g.lineWidth=1.2;g.strokeRect(20,20,W-40,H-40);
+ g.setLineDash([6,6]);g.strokeStyle='rgba(246,216,154,.55)';g.beginPath();g.moveTo(W-132,20);g.lineTo(W-132,H-20);g.stroke();g.setLineDash([]);
+ g.textAlign='left';g.fillStyle='rgba(246,216,154,.84)';g.font='bold 14px Georgia,serif';g.fillText('✦  STARLIGHT EXPRESS  ·  DEC 25',38,58);
+ g.fillStyle='#f8f0ff';g.font='italic 34px Georgia,serif';g.fillText('Winter Starlight',38,116);
+ g.fillStyle='rgba(232,216,255,.88)';g.font='20px "Kaiti SC","STKaiti","PingFang SC",serif';g.fillText('冬夜星海 · 仅限今夜',38,164);
+ g.fillStyle='rgba(246,216,154,.68)';g.font='12px Georgia,serif';g.fillText('SEAT 01 · SPECIAL EDITION · 2026',38,200);
+ g.textAlign='center';g.fillStyle='#f8dc9c';g.font='bold 16px Georgia,serif';g.fillText('ADMIT',W-72,96);g.fillText('ONE',W-72,122);
+ g.fillStyle='rgba(226,204,255,.8)';g.font='13px Georgia,serif';g.fillText('NO.1225',W-72,164);
+ return ctex(c);
+}
+function makeMiniPolaroidTex(){
+ const c=canvasOf(300,368),g=c.getContext('2d'),W=300,H=368;
+ g.fillStyle='#ede6f4';g.fillRect(0,0,W,H);
+ g.strokeStyle='rgba(176,140,86,.55)';g.lineWidth=2;g.strokeRect(8,8,W-16,H-16);
+ const sky=g.createLinearGradient(22,22,22,272);sky.addColorStop(0,'#09051c');sky.addColorStop(.55,'#2a1554');sky.addColorStop(1,'#4c267c');
+ g.fillStyle=sky;g.fillRect(22,22,256,252);
+ const mg=g.createRadialGradient(184,96,6,184,96,70);mg.addColorStop(0,'rgba(244,228,255,.72)');mg.addColorStop(1,'rgba(244,228,255,0)');
+ g.fillStyle=mg;g.fillRect(22,22,256,252);
+ g.fillStyle='#faf4ff';g.beginPath();g.arc(184,96,22,0,TAU);g.fill();
+ g.fillStyle='#1d0e3c';g.beginPath();g.arc(193,90,20,0,TAU);g.fill();
+ for(let i=0;i<36;i++){g.fillStyle='rgba(255,248,255,.78)';g.beginPath();g.arc(32+rnd()*236,32+rnd()*210,.8+rnd()*1.3,0,TAU);g.fill()}
+ g.textAlign='center';g.fillStyle='#462466';g.font='20px "Kaiti SC","STKaiti","PingFang SC",serif';g.fillText('星夜与雪',W/2,318);
+ g.fillStyle='#8c6ba6';g.font='italic 13px Georgia,serif';g.fillText('2026.12.25 · ✦',W/2,344);
+ return ctex(c);
+}
+function makeWishTagTex(label,sub){
+ const c=canvasOf(340,160),g=c.getContext('2d'),W=340,H=160;
+ const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#efe7f6');bg.addColorStop(1,'#dcd0ea');
+ g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.strokeStyle='rgba(168,128,68,.84)';g.lineWidth=3;g.strokeRect(10,10,W-20,H-20);
+ g.strokeStyle='rgba(128,84,178,.36)';g.lineWidth=1.2;g.strokeRect(18,18,W-36,H-36);
+ g.textAlign='center';g.fillStyle='#3b1c58';g.font='30px "Kaiti SC","STKaiti","PingFang SC",serif';g.fillText(label,W/2,88);
+ g.fillStyle='#8a6428';g.font='italic 14px Georgia,serif';g.fillText(sub,W/2,124);
+ return ctex(c);
+}
+function makeBookmarkTex(){
+ const c=canvasOf(160,480),g=c.getContext('2d'),W=160,H=480;
+ const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#35185a');bg.addColorStop(.5,'#230e40');bg.addColorStop(1,'#140728');
+ g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.strokeStyle='rgba(246,216,154,.8)';g.lineWidth=2.4;g.strokeRect(12,12,W-24,H-24);
+ drawSnowflake2D(g,W/2,92,34,'rgba(248,224,168,.82)',1.8);
+ g.strokeStyle='rgba(246,216,154,.45)';g.beginPath();g.moveTo(W/2,146);g.lineTo(W/2,310);g.stroke();
+ g.fillStyle='#f6ecff';g.textAlign='center';g.font='22px "Kaiti SC","STKaiti","PingFang SC",serif';
+ ['冬','夜','星','光'].forEach((ch,i)=>g.fillText(ch,W/2,188+i*36));
+ drawSnowflake2D(g,W/2,388,26,'rgba(218,188,255,.68)',1.4);
  return ctex(c);
 }
 
@@ -1069,7 +1209,7 @@ function makeEnvBackTex(){
  drawHollyCorner(g,44,H-44,1,-1);drawHollyCorner(g,W-44,H-44,-1,-1);
  drawSnowflake2D(g,W/2,H/2-26,72,'rgba(242,212,150,.36)',1.6);
  g.textAlign='center';g.fillStyle='rgba(244,218,162,.78)';g.font='italic 30px Georgia,serif';g.fillText('2026 Merry Christmas',W/2,H/2+92);
- g.fillStyle='rgba(214,186,255,.54)';g.font='14px Georgia,serif';g.fillText('✦  STARLIGHT EDITION · SEALED WITH LOVE  ✦',W/2,H/2+128);
+ g.fillStyle='rgba(214,186,255,.54)';g.font='14px Georgia,serif';g.fillText('✦  STARLIGHT EDITION · SPECIALLY FOR YOU  ✦',W/2,H/2+128);
  return ctex(c);
 }
 const envFrontMat=new THREE.MeshStandardMaterial({map:makeEnvFrontTex(),roughness:.66,metalness:.14});
@@ -1088,34 +1228,65 @@ function roundedRectShape(w,h,r){
  sh.lineTo(-hw,-hh+r);sh.quadraticCurveTo(-hw,-hh,-hw+r,-hh);
  return sh;
 }
-const backGeo=normUV(new THREE.ExtrudeGeometry(roundedRectShape(EW,EH,.07),{depth:.026,bevelEnabled:true,bevelThickness:.006,bevelSize:.006,bevelSegments:3}),-EW/2,EW/2,-EH/2,EH/2);
-const envBack=new THREE.Mesh(backGeo,[envFrontMat,envEdgeMat]);envBack.position.z=-.056;envGroup.add(envBack);
-const envRearCrest=new THREE.Mesh(new THREE.PlaneGeometry(EW-.06,EH-.06),envBackMat);envRearCrest.position.z=-.064;envRearCrest.rotation.y=Math.PI;envGroup.add(envRearCrest);
-const innerLiner=new THREE.Mesh(new THREE.PlaneGeometry(EW-.12,EH-.12),envLinerMat);innerLiner.position.z=-.022;envGroup.add(innerLiner);
+// Real Hollow-Cavity Couture 3D Envelope Shell (back wall + U-shaped side/bottom gusset + gold-rimmed front pocket -> ZERO clipping!)
+const envShell=new THREE.Group();envGroup.add(envShell);
+const backGeo=normUV(new THREE.ExtrudeGeometry(roundedRectShape(EW,EH,.07),{depth:.024,bevelEnabled:true,bevelThickness:.005,bevelSize:.005,bevelSegments:3}),-EW/2,EW/2,-EH/2,EH/2);
+const envBack=new THREE.Mesh(backGeo,[envFrontMat,envEdgeMat]);envBack.position.z=-.074;envShell.add(envBack);
+const envRearCrest=new THREE.Mesh(new THREE.PlaneGeometry(EW-.06,EH-.06),envBackMat);envRearCrest.position.z=-.082;envRearCrest.rotation.y=Math.PI;envShell.add(envRearCrest);
+const innerLiner=new THREE.Mesh(new THREE.PlaneGeometry(EW-.12,EH-.12),envLinerMat);innerLiner.position.z=-.042;envShell.add(innerLiner);
+// Physical side & bottom paper gusset bridging back (-0.05) and front pocket (+0.04) so side views show a real hollow letter slit!
+const hw=EW/2,hh=EH/2,rr=.07;
+const gussetGeo=new THREE.BoxGeometry(.024,EH-.12,.092);
+const gusL=new THREE.Mesh(gussetGeo,envEdgeMat);gusL.position.set(-hw+.016,-.02,-.004);envShell.add(gusL);
+const gusR=new THREE.Mesh(gussetGeo,envEdgeMat);gusR.position.set(hw-.016,-.02,-.004);envShell.add(gusR);
+const gusB=new THREE.Mesh(new THREE.BoxGeometry(EW-.12,.024,.092),envEdgeMat);gusB.position.set(0,-hh+.016,-.004);envShell.add(gusB);
 
-// Physical Embossed Mini Parchment Letter Card tucked cleanly in the pocket (z = 0.000)
-const letterCard=new THREE.Mesh(new THREE.BoxGeometry(EW-.24,EH-.24,.014),new THREE.MeshBasicMaterial({map:makeLetterCardTex(),color:0xbeb4cc}));
-letterCard.position.set(0,-.02,0);envGroup.add(letterCard);
+// Physical Curated 6-Piece Keepsake Suite tucked cleanly INSIDE the hollow pocket (z in [-0.018..+0.014] -> ZERO clipping!)
+const letterCard=new THREE.Mesh(new THREE.BoxGeometry(2.34,1.62,.010),new THREE.MeshBasicMaterial({map:makeLetterCardTex(),color:0xd0c6e0}));
+letterCard.position.set(0,-.08,.006);envGroup.add(letterCard);
+const mkKeep=(w,h,tex,z0,col=0xd8cee6)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.008),new THREE.MeshBasicMaterial({map:tex,color:col}));m.position.set(0,-.14,z0);envGroup.add(m);return m};
+const ksTicket=mkKeep(1.56,.72,makeTicketTex(),-.004,0xdfd4ec);
+const ksPolaroid=mkKeep(.96,1.18,makeMiniPolaroidTex(),-.009,0xdcd4e8);
+const ksTag1=mkKeep(1.04,.48,makeWishTagTex('星河长明','✦ Starlight ✦'),-.013,0xd8d0e4);
+const ksTag2=mkKeep(1.04,.48,makeWishTagTex('冬夜清欢','✦ Silent Night ✦'),-.016,0xd8d0e4);
+const ksMark=mkKeep(.44,1.34,makeBookmarkTex(),-.019,0xdcd2ec);
+// Neatly arranged editorial flat-lay targets once cleanly extracted out of the pocket!
+const KEEPSAKES=[
+ {m:ksMark,    z0:-.019, tx:0,     ty:2.12, tz:.28, rz:0},
+ {m:ksTicket,  z0:-.004, tx:-1.92, ty:1.58, tz:.44, rz:.05},
+ {m:ksPolaroid,z0:-.009, tx:1.78,  ty:1.36, tz:.44, rz:-.04},
+ {m:ksTag1,    z0:-.013, tx:-1.78, ty:.82,  tz:.48, rz:-.03},
+ {m:ksTag2,    z0:-.016, tx:1.76,  ty:.54,  tz:.48, rz:.03}
+];
 const letterGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xc896ff,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:0}));
-letterGlow.scale.set(4.2,3.0,1);letterGlow.position.set(0,.25,.05);envGroup.add(letterGlow);
+letterGlow.scale.set(4.6,3.2,1);letterGlow.position.set(0,.45,.08);envGroup.add(letterGlow);
 
-// Front pocket wall: single sculpted clean rounded pocket
-const pocketShape=new THREE.Shape(),hw=EW/2,hh=EH/2,rr=.07;
+// Front pocket wall sitting cleanly in front of the letter card (z = +0.040 -> back face +0.036, front face +0.062)
+const pocketShape=new THREE.Shape();
 pocketShape.moveTo(-hw+rr,-hh);pocketShape.lineTo(hw-rr,-hh);pocketShape.quadraticCurveTo(hw,-hh,hw,-hh+rr);
 pocketShape.lineTo(hw,hh-.08);pocketShape.quadraticCurveTo(hw*.32,hh*.58,0,hh*.36);
 pocketShape.quadraticCurveTo(-hw*.32,hh*.58,-hw,hh-.08);
 pocketShape.lineTo(-hw,-hh+rr);pocketShape.quadraticCurveTo(-hw,-hh,-hw+rr,-hh);
-const pocketGeo=normUV(new THREE.ExtrudeGeometry(pocketShape,{depth:.018,bevelEnabled:true,bevelThickness:.005,bevelSize:.005,bevelSegments:2}),-hw,hw,-hh,hh);
-const pocketMesh=new THREE.Mesh(pocketGeo,[envFrontMat,envEdgeMat]);pocketMesh.position.z=.022;envGroup.add(pocketMesh);
+const pocketGeo=normUV(new THREE.ExtrudeGeometry(pocketShape,{depth:.018,bevelEnabled:true,bevelThickness:.004,bevelSize:.004,bevelSegments:2}),-hw,hw,-hh,hh);
+const pocketMesh=new THREE.Mesh(pocketGeo,[envFrontMat,envEdgeMat]);pocketMesh.position.z=.040;envShell.add(pocketMesh);
+// Gleaming champagne-gold lip piping along the open V-slit rim!
+const lipPts=[];
+for(let i=0;i<=24;i++){
+ const t=i/24,x=lerp(-hw+.03,hw-.03,t),ax=Math.abs(x)/hw;
+ const y=lerp(hh*.36,hh-.08,Math.pow(ax,1.28));
+ lipPts.push(new THREE.Vector3(x,y,.052));
+}
+const pocketLip=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(lipPts),32,.011,8,false),goldTrimMat);
+envShell.add(pocketLip);
 
 // Perforated Gold Tear-Strip & Rip-Spark Cursor (physically tears across left -> right when opening!)
 const tearStrip=new THREE.Mesh(new THREE.PlaneGeometry(EW-.16,.024),new THREE.MeshBasicMaterial({color:0xf4d898,transparent:true,opacity:.68,blending:THREE.AdditiveBlending,depthWrite:false}));
-tearStrip.position.set(0,hh-EH*.56,.069);envGroup.add(tearStrip);
+tearStrip.position.set(0,hh-EH*.56,.088);envShell.add(tearStrip);
 const ripSpark=new THREE.Sprite(new THREE.SpriteMaterial({map:crossTex,color:0xffe4b8,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:0}));
-ripSpark.scale.setScalar(1.3);ripSpark.position.set(-hw,hh-EH*.56,.12);envGroup.add(ripSpark);
+ripSpark.scale.setScalar(1.3);ripSpark.position.set(-hw,hh-EH*.56,.14);envShell.add(ripSpark);
 
-// Hinged Scalloped Top Flap
-const flapPivot=new THREE.Group();flapPivot.position.set(0,hh,.052);envGroup.add(flapPivot);
+// Hinged Scalloped Top Flap (swings cleanly 178° BEHIND envBack so it NEVER blocks the rising letter card!)
+const flapPivot=new THREE.Group();flapPivot.position.set(0,hh,.068);envShell.add(flapPivot);
 const topFlapShape=new THREE.Shape();
 topFlapShape.moveTo(-hw+.04,0);topFlapShape.lineTo(hw-.04,0);
 topFlapShape.quadraticCurveTo(hw*.34,-EH*.42,0,-EH*.61);
@@ -1157,60 +1328,21 @@ const ctrGem=new THREE.Mesh(new THREE.CylinderGeometry(.026,.026,.018,6).rotateX
 sealGroup.add(sealLeft,sealRight);
 const sealGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:crossTex,color:0xdcb0ff,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.22}));sealGlow.scale.setScalar(1.05);sealGlow.position.z=.11;sealGroup.add(sealGlow);
 
-// Generative-Code Micro-Particle Astrolabe & Laser-Violet Stardust Streams Around the Envelope (ZERO clunky round balls!)
-const EM_N=mobile?1600:3400,emP=new Float32Array(EM_N*3),emC=new Float32Array(EM_N*3),emM=new Float32Array(EM_N*4);
-for(let i=0;i<EM_N;i++){
- const mode=i<EM_N*.58?0:(i<EM_N*.84?1:2);
- if(mode===0){
-  // 2 sleek tilted hairline orbital rings (code/astrolabe aesthetic!)
-  const ring=i%2,a=rnd()*TAU,R=(ring?2.42:2.82)+(rnd()-.5)*.05;
-  const x=Math.cos(a)*R,y=Math.sin(a)*R*(ring?.58:.48),z=Math.sin(a)*R*(ring?.38:-.44);
-  emP.set([x,y,z],i*3);
-  emC.set(ring?(rnd()<.6?[.78,.42,1.15]:[.28,.92,1.15]):(rnd()<.65?[1.06,.82,.42]:[.96,.52,1.08]),i*3);
-  emM.set([.016+rnd()*.018,rnd()*TAU,ring?.18:-.14,.72],i*4);
- }else if(mode===1){
-  // Delicate spiraling micro-sparks drifting off the envelope plane
-  const a=rnd()*TAU,R=1.7+rnd()*2.4;
-  emP.set([Math.cos(a)*R,Math.sin(a)*R*.72,(rnd()-.5)*2.4-.6],i*3);
-  emC.set(rnd()<.5?[.72,.38,1.12]:(rnd()<.5?[.32,.88,1.12]:[1.04,.78,.42]),i*3);
-  emM.set([.014+rnd()*.022,rnd()*TAU,.08+rnd()*.1,.58],i*4);
- }else{
-  // Crisp distant micro-code starlight field framing the petite envelope
-  emP.set([(rnd()-.5)*11,(rnd()-.5)*7,(rnd()-.5)*5-2.2],i*3);
-  emC.set(rnd()<.6?[.82,.56,1.1]:[.46,.92,1.1],i*3);
-  emM.set([.015+rnd()*.02,rnd()*TAU,.03,.46],i*4);
- }
-}
-const emGeo=new THREE.BufferGeometry();[['position',emP,3],['aCol',emC,3],['aM',emM,4]].forEach(([n,a,s])=>emGeo.setAttribute(n,new THREE.BufferAttribute(a,s)));
-const envMotes=new THREE.Points(emGeo,new THREE.ShaderMaterial({
- uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fragmentShader:SPARK_FRAG,
- vertexShader:`attribute vec3 aCol;attribute vec4 aM;uniform float uT,uPx;varying vec3 vC;varying float vA;
- void main(){
-  float ang=uT*aM.z;float cs=cos(ang),sn=sin(ang);
-  vec3 p=position;
-  p.xz=mat2(cs,-sn,sn,cs)*p.xz;
-  p.y+=sin(uT*1.1+aM.y*6.)*.08;
-  vec4 mv=modelViewMatrix*vec4(p,1.);
-  float tw=.35+.65*pow(max(.5+.5*sin(uT*3.2+aM.y*9.),.001),1.8);
-  gl_PointSize=clamp(aM.x*(.75+.45*tw)*uPx/-mv.z,1.0,16.0);
-  gl_Position=projectionMatrix*mv;
-  vC=aCol;vA=aM.w*tw;}`
-}));
-envGroup.add(envMotes);
+// Clean Envelope Presentation: zero noisy yellow orbital particles (pure deep-space starfield frames the luxury envelope!)
 
 // ========== ACT 3 & 4: SCULPTURAL 3D BIOLUMINESCENT HUMPBACK WHALE -> UPRIGHT ROMANTIC FAIRYTALE TREE ==========
 const treeGroup=new THREE.Group();treeGroup.visible=false;scene.add(treeGroup);
-const H=14.6,R0=4.72,yBase=-5.0,yTop=yBase+H;
+const H=14.6,R0=4.92,yBase=-5.0,yTop=yBase+H;
 
-// Perfectly symmetrical, plump, rounded classic fairytale silhouette (zero crooked lean, full 360° volume!)
+// Perfectly symmetrical, lush, structured 9-tier fairytale silhouette (full & crisp, ZERO bloat!)
 function treeBendX(){return 0}
 function treeBendZ(){return 0}
 function treeRadius(u,th){
- // Graceful full rounded bell-cone curve (plump lower-mid waist, tapered spire, 14 soft drooping bough skirts!)
- const bell=R0*Math.pow(1-u,.76)*(1+.13*Math.sin(u*Math.PI));
- const tierPhase=(u*14)%1;
- const skirt=1+.13*Math.pow(1-tierPhase,1.35)-.05*tierPhase;
- const scallop=.94+.06*Math.cos(th*8+Math.floor(u*14)*1.1);
+ // Graceful full bell-cone curve with 9.5 clearly sculpted drooping pine bough tiers!
+ const bell=R0*Math.pow(1-u,.74)*(1+.15*Math.sin(u*Math.PI));
+ const tierPhase=(u*9.5)%1;
+ const skirt=1+.18*Math.pow(1-tierPhase,1.42)-.07*tierPhase;
+ const scallop=.93+.07*Math.cos(th*7+Math.floor(u*9.5)*1.25);
  return bell*skirt*scallop;
 }
 
@@ -1309,60 +1441,67 @@ function sampleWhale(i){
 }
 
 let idx=0;
-// 1. 112,000 Full, Plump, 360° Symmetrical Royal-Amethyst & Wisteria-Lavender Volumetric Pine Canopy!
+// 1. Sculpted 9-Tier Royal-Amethyst, Wisteria & Frosted Diamond Pine Canopy (plump, layered, ultra-clean!)
 for(let i=0;i<N_BODY;i++,idx++){
  sampleWhale(idx);
- const u=Math.min(.994,1-Math.pow(rnd(),.56));
- const th=rnd()*TAU,maxR=treeRadius(u,th),shell=Math.pow(rnd(),.36);
- const rad=maxR*(.24+.76*shell);
- const droop=shell*shell*.34*(1-u*.45);
- const y=yBase+u*H-droop+(rnd()-.5)*.1;
+ const u=Math.min(.994,1-Math.pow(rnd(),.58));
+ const th=rnd()*TAU,maxR=treeRadius(u,th);
+ const tierEdge=Math.pow(1-((u*9.5)%1),1.8); // highlights each sculpted pine bough skirt rim!
+ const shell=rnd()<.48?(0.78+0.22*rnd()):Math.pow(rnd(),.42);
+ const rad=maxR*(.18+.82*shell);
+ const droop=shell*shell*.38*(1-u*.42);
+ const y=yBase+u*H-droop+(rnd()-.5)*.08;
  pTree.set([Math.cos(th)*rad,y,Math.sin(th)*rad],idx*3);
- const tip=Math.pow(shell,1.85);
+ const tip=Math.pow(shell,1.65)*(.65+.55*tierEdge);
  const r=rnd();
- if(r<tip*.36){
-  // Luminous Moonlight Silver-Lilac & Diamond frost along outer rounded boughs
-  pColT.set([.96,.90,1.14],idx*3);
-  pMeta.set([.025+rnd()*.02,u,rnd()*TAU,.042],idx*4);
+ if(r<tip*.38){
+  // Crisp Diamond-Silver & Moonlight-Lilac frost tracing every pine tier rim
+  pColT.set([1.02,.96,1.18],idx*3);
+  pMeta.set([.024+rnd()*.018,u,rnd()*TAU,.052],idx*4);
  }else if(r<tip*.72){
-  // Lush Dreamy Wisteria & Orchid Lavender volumetric crown
-  const orchid=rnd()<.42;
-  pColT.set(orchid?[.88,.54,1.10]:[.68,.36,1.06],idx*3);
-  pMeta.set([.027+rnd()*.022,u,rnd()*TAU,.038],idx*4);
- }else if(r<tip*.82){
-  // Subtle whisper Champagne-Pearl diamond glints for luxury depth
-  pColT.set([1.02,.86,.72],idx*3);
-  pMeta.set([.024+rnd()*.018,u,rnd()*TAU,.034],idx*4);
+  // Lush Wisteria & Soft Orchid volumetric pine needles
+  const orchid=rnd()<.40;
+  pColT.set(orchid?[.90,.56,1.12]:[.66,.36,1.08],idx*3);
+  pMeta.set([.026+rnd()*.020,u,rnd()*TAU,.046],idx*4);
+ }else if(r<tip*.84){
+  // Refined Whisper Champagne-Gold glints on bough tips
+  pColT.set([1.08,.90,.66],idx*3);
+  pMeta.set([.022+rnd()*.016,u,rnd()*TAU,.042],idx*4);
  }else{
-  // Deep velvety Royal-Amethyst & Plum inner fullness (guarantees plump 360° body from every angle!)
-  const v=.40+.60*shell;
-  pColT.set([(.28+.18*rnd())*v,(.10+.08*rnd())*v,(.58+.30*rnd())*v],idx*3);
-  pMeta.set([.030+rnd()*.022,u,rnd()*TAU,.032],idx*4);
+  // Deep velvety Royal-Amethyst inner fullness (gives plump 3D mass with zero muddiness!)
+  const v=.46+.54*shell;
+  pColT.set([(.32+.16*rnd())*v,(.11+.08*rnd())*v,(.68+.28*rnd())*v],idx*3);
+  pMeta.set([.029+rnd()*.020,u,rnd()*TAU,.040],idx*4);
  }
 }
-// 2. 42,000 Seamless Velvety Outer Stardust Halo (smooth 360° dispersion — ZERO streaky rope bands!)
+// 2. Two Ultra-Fine Gossamer Galaxy Stardust Ribbons Spiraling 3.6 Turns From Plinth to Star Crown!
 for(let i=0;i<N_GARLAND;i++,idx++){
  sampleWhale(idx);
- const u=Math.min(.992,1-Math.pow(rnd(),.62));
- const th=rnd()*TAU;
- const rad=treeRadius(u,th)*(.82+.28*Math.pow(rnd(),.6))+(rnd()-.5)*.22;
- const y=yBase+u*H+(rnd()-.5)*.32;
+ const u=Math.min(.988,Math.pow(rnd(),.92));
+ const strand=i%2,turns=3.6;
+ const baseTh=u*TAU*turns+strand*Math.PI;
+ const spread=(rnd()+rnd()-1)*.16; // soft silk-dust ribbon width (never hard plastic!)
+ const th=baseTh+spread;
+ const rad=treeRadius(u,th)*(1.02+rnd()*.045)+(rnd()-.5)*.08;
+ const y=yBase+u*H+(rnd()+rnd()-1)*.14;
  pTree.set([Math.cos(th)*rad,y,Math.sin(th)*rad],idx*3);
- const k=rnd();
- const col=k<.42?[.86,.58,1.14]:k<.78?[.98,.92,1.16]:[1.04,.74,.96];
+ const isCore=Math.abs(spread)<.06;
+ const col=strand===0
+  ?(isCore?[1.10,.96,.78]:[.98,.86,1.16]) // Champagne-Pearl Silk Ribbon
+  :(isCore?[1.02,.92,1.18]:[.76,.48,1.16]); // Moonlight Amethyst Ribbon
  pColT.set(col,idx*3);
- pMeta.set([.026+rnd()*.022,u,rnd()*TAU,.046],idx*4);
+ pMeta.set([isCore?(.024+rnd()*.018):(.018+rnd()*.016),u,rnd()*TAU,isCore?.072:.044],idx*4);
 }
-// 3. 20,000 Radiant Jewel Lights (Diamond Silver, Wisteria, Orchid Rose, Soft Champagne Pearl)
-const J_PAL=[[.98,.96,1.18],[.86,.56,1.16],[1.06,.66,.96],[1.06,.88,.68],[.66,.34,1.14]];
+// 3. Crisp Jewel Pinpoint Lights (Diamond White, Wisteria, Rose-Pearl, Champagne Gold)
+const J_PAL=[[1.04,1.0,1.20],[.88,.58,1.18],[1.08,.70,.98],[1.10,.90,.66],[.66,.38,1.16]];
 for(let i=0;i<N_JEWEL;i++,idx++){
  sampleWhale(idx);
- const u=Math.min(.99,1-Math.pow(rnd(),.56)),th=rnd()*TAU,rad=treeRadius(u,th)*(.92+rnd()*.14);
- const y=yBase+u*H-.2*(1-u*.45)+(rnd()-.5)*.12;
+ const u=Math.min(.99,1-Math.pow(rnd(),.56)),th=rnd()*TAU,rad=treeRadius(u,th)*(.94+rnd()*.10);
+ const y=yBase+u*H-.18*(1-u*.45)+(rnd()-.5)*.10;
  pTree.set([Math.cos(th)*rad,y,Math.sin(th)*rad],idx*3);
- const c=J_PAL[rnd()<.38?0:rnd()<.64?1:rnd()<.82?2:rnd()<.92?3:4];
+ const c=J_PAL[rnd()<.42?0:rnd()<.66?1:rnd()<.82?2:rnd()<.93?3:4];
  pColT.set(c,idx*3);
- pMeta.set([.046+rnd()*.056,u,rnd()*TAU,.26],idx*4);
+ pMeta.set([.042+rnd()*.044,u,rnd()*TAU,.28],idx*4);
 }
 
 const morphGeo=new THREE.BufferGeometry();
@@ -1502,29 +1641,178 @@ const trimOuter=new THREE.Mesh(new THREE.TorusGeometry(3.72,.042,12,64),plinthGo
 const trimInner=new THREE.Mesh(new THREE.TorusGeometry(2.88,.034,12,56),plinthGold);trimInner.rotation.x=Math.PI/2;trimInner.position.y=.07;treeBaseGroup.add(trimInner);
 const topCompass=new THREE.Mesh(new THREE.CircleGeometry(2.82,48),sealDiscMat);topCompass.rotation.x=-Math.PI/2;topCompass.position.y=.075;treeBaseGroup.add(topCompass);
 const bottomSeal=new THREE.Mesh(new THREE.CircleGeometry(3.84,48),sealDiscMat);bottomSeal.rotation.x=Math.PI/2;bottomSeal.position.y=-.385;treeBaseGroup.add(bottomSeal);
-// 2. Low Sculpted Pedestal Stem & Soft Zero-Edge Inner Nebula Glow (grounds the base from underneath with ZERO hard cone/rod inside the canopy!)
+// 2. Low Sculpted Pedestal Stem + 6-Layer Zero-Edge Velvet Amethyst Inner Nebula Core + 28 Fine-Jewelry Diamond Glints!
 const trunkMesh=new THREE.Mesh(new THREE.CylinderGeometry(.32,.56,1.65,24),new THREE.MeshStandardMaterial({color:0x1e0c36,roughness:.52,metalness:.38,emissive:0x1a0834,emissiveIntensity:.38}));
 trunkMesh.position.y=.9;treeBaseGroup.add(trunkMesh);
 const collar=new THREE.Mesh(new THREE.CylinderGeometry(.62,.84,.32,24),plinthGold);collar.position.y=.2;treeBaseGroup.add(collar);
-const innerCoreMat=new THREE.SpriteMaterial({map:glowTex,color:0xa872ff,transparent:true,opacity:.32,blending:THREE.AdditiveBlending,depthWrite:false});
-const innerCore=new THREE.Sprite(innerCoreMat);innerCore.scale.set(5.4,6.2,1);innerCore.position.y=2.2;treeBaseGroup.add(innerCore);
-const underGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xd8b4ff,transparent:true,opacity:.42,blending:THREE.AdditiveBlending,depthWrite:false}));
+const softCoreTex=(()=>{const c=canvasOf(128,128),g=c.getContext('2d');const r=g.createRadialGradient(64,64,0,64,64,62);r.addColorStop(0,'rgba(176,120,255,.46)');r.addColorStop(.45,'rgba(116,58,216,.24)');r.addColorStop(.78,'rgba(64,26,144,.08)');r.addColorStop(1,'rgba(32,12,80,0)');g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+const innerCoreSprites=[];
+[[1.8,7.4,5.4,.42],[3.8,6.5,5.2,.38],[5.9,5.4,4.8,.34],[8.0,4.2,4.2,.30],[10.1,3.1,3.5,.26],[12.1,2.0,2.6,.22]].forEach(([yy,sx,sy,op])=>{
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:softCoreTex,color:0xaa74ff,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false}));
+ sp.scale.set(sx,sy,1);sp.position.y=yy;treeBaseGroup.add(sp);innerCoreSprites.push({sp,baseOp:op});
+});
+const underGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xd8b4ff,transparent:true,opacity:.36,blending:THREE.AdditiveBlending,depthWrite:false}));
 underGlow.scale.set(6.8,6.8,1);underGlow.position.y=.45;treeBaseGroup.add(underGlow);
-// 3. Ring of 12 Couture 3D Gift Boxes with Crossed Metallic Ribbons & Bows on the Stage!
-const giftCols=[0x4c1878,0x8a2252,0x2a1858,0xc89e5c,0x6a2c9c,0x34164a];
+// 28 Delicate 4-Point Fine-Jewelry Diamond Glints along outer pine tiers!
+const treeGlints=[];
+for(let i=0;i<(mobile?16:28);i++){
+ const u=.08+.84*(i+.5)/(mobile?16:28),th=i*2.39996+1.1,r=treeRadius(u,th)*1.02;
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:crossTex,color:i%3?0xf8f0ff:0xffe6b8,transparent:true,opacity:.4,blending:THREE.AdditiveBlending,depthWrite:false}));
+ sp.position.set(Math.cos(th)*r,u*H-.12,Math.sin(th)*r);
+ const sz=.52+rnd()*.46;sp.scale.setScalar(sz);
+ treeBaseGroup.add(sp);treeGlints.push({sp,sz,ph:rnd()*TAU,sp2:1.6+rnd()*1.8});
+}
+// 3. Festive 2-Tier Stacked Couture Gift Clusters (26 Boxes), Golden Christmas Bells & Glowing Star Lanterns!
+const giftCols=[0x4c1878,0x8a2252,0x2a1858,0xc89e5c,0x6a2c9c,0x34164a,0xa63a68,0x402472];
 const giftBoxGeo=new THREE.BoxGeometry(1,1,1),ribGeo=new THREE.BoxGeometry(1.03,1.03,.15),bowGeo=new THREE.TorusGeometry(.16,.042,8,16);
-for(let i=0;i<12;i++){
- const ang=i/12*TAU+.22,r=1.32+(i%3)*.56,w=.46+(i%3)*.16,h=.38+((i+1)%3)*.14,d=.46+((i+2)%3)*.14;
- const boxMat=new THREE.MeshStandardMaterial({color:giftCols[i%giftCols.length],roughness:.38,metalness:.28,emissive:giftCols[i%giftCols.length],emissiveIntensity:.14});
+const giftMats=giftCols.map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.36,metalness:.28,emissive:c,emissiveIntensity:.16}));
+function makeGift(w,h,d,mIdx){
  const g=new THREE.Group();
- const body=new THREE.Mesh(giftBoxGeo,boxMat);body.scale.set(w,h,d);g.add(body);
+ const body=new THREE.Mesh(giftBoxGeo,giftMats[mIdx%giftMats.length]);body.scale.set(w,h,d);g.add(body);
  const r1=new THREE.Mesh(ribGeo,plinthGold);r1.scale.set(w,h,d);g.add(r1);
  const r2=new THREE.Mesh(ribGeo,plinthGold);r2.scale.set(d,h,w);r2.rotation.y=Math.PI/2;g.add(r2);
- const b1=new THREE.Mesh(bowGeo,plinthGold);b1.position.set(-.09,h/2+.08,0);b1.rotation.set(.4,.3,.5);g.add(b1);
- const b2=new THREE.Mesh(bowGeo,plinthGold);b2.position.set(.09,h/2+.08,0);b2.rotation.set(.4,-.3,-.5);g.add(b2);
- g.position.set(Math.cos(ang)*r,.08+h/2,Math.sin(ang)*r);
- g.rotation.y=-ang+(i%2?.35:-.28);
+ const b1=new THREE.Mesh(bowGeo,plinthGold);b1.position.set(-.09,h/2+.07,0);b1.rotation.set(.4,.3,.5);g.add(b1);
+ const b2=new THREE.Mesh(bowGeo,plinthGold);b2.position.set(.09,h/2+.07,0);b2.rotation.set(.4,-.3,-.5);g.add(b2);
+ return g;
+}
+// 16 rich base gifts + 10 smaller gifts stacked charmingly on top!
+for(let i=0;i<16;i++){
+ const ang=i/16*TAU+.18,ring=i%3,r=ring===0?1.35:ring===1?2.18:3.18;
+ const yFloor=r<2.75?.08:-.14;
+ const w=.48+(i%3)*.18,h=.38+((i+1)%3)*.16,d=.48+((i+2)%3)*.16;
+ const g=makeGift(w,h,d,i);
+ g.position.set(Math.cos(ang)*r,yFloor+h/2,Math.sin(ang)*r);
+ g.rotation.y=-ang+(i%2?.38:-.32);
  treeBaseGroup.add(g);
+ if(i%5!==4&&i<13){
+  const sw=w*.62,sh=h*.66,sd=d*.62;
+  const topG=makeGift(sw,sh,sd,i+3);
+  topG.position.set(Math.cos(ang)*r+(rnd()-.5)*.08,yFloor+h+sh/2,Math.sin(ang)*r+(rnd()-.5)*.08);
+  topG.rotation.y=g.rotation.y+.55;
+  treeBaseGroup.add(topG);
+ }
+}
+// 8 Miniature Gleaming Golden Christmas Bells + 8 Soft Glowing Crystal Star Lanterns around the plinth!
+const bellGeo=new THREE.ConeGeometry(.14,.26,14,1,true);
+const lanternGeo=new THREE.OctahedronGeometry(.15,0);
+const lanternMat=new THREE.MeshBasicMaterial({color:0xffe8c2});
+for(let i=0;i<8;i++){
+ const a=i/8*TAU+.42,r=2.82;
+ const bell=new THREE.Mesh(bellGeo,plinthGold);
+ bell.position.set(Math.cos(a)*r,.18,Math.sin(a)*r);bell.rotation.z=.22;bell.rotation.y=-a;
+ treeBaseGroup.add(bell);
+ const la=a+Math.PI/8,lr=3.55;
+ const orb=new THREE.Mesh(lanternGeo,lanternMat);orb.position.set(Math.cos(la)*lr,.04,Math.sin(la)*lr);treeBaseGroup.add(orb);
+ const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:i%2?0xffe0a8:0xd4a8ff,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));
+ halo.scale.set(1.25,1.25,1);halo.position.copy(orb.position);treeBaseGroup.add(halo);
+}
+
+// 4. Clean, Airy & Restrained 5-Petal Starlight Blossoms, Rose-Lavender Petals & Snowflakes (uncluttered + locked 60fps!)
+const PETAL_N=mobile?12:18,BLOOM_N=mobile?8:12,SNOW_N=mobile?12:18;
+function makePetalTex(){
+ const c=canvasOf(128,128),g=c.getContext('2d');
+ g.save();g.translate(64,64);
+ const gr=g.createRadialGradient(0,22,4,0,-6,58);
+ gr.addColorStop(0,'rgba(255,248,255,.98)');gr.addColorStop(.38,'rgba(252,202,236,.92)');
+ gr.addColorStop(.78,'rgba(202,148,255,.78)');gr.addColorStop(1,'rgba(166,112,255,0)');
+ g.fillStyle=gr;
+ g.beginPath();
+ g.moveTo(0,48);g.bezierCurveTo(36,28,44,-18,16,-46);g.quadraticCurveTo(0,-34,0,-44);
+ g.quadraticCurveTo(0,-34,-16,-46);g.bezierCurveTo(-44,-18,-36,28,0,48);g.closePath();g.fill();
+ // Delicate botanical silk veining
+ g.strokeStyle='rgba(255,242,252,.42)';g.lineWidth=1.4;
+ g.beginPath();g.moveTo(0,44);g.quadraticCurveTo(2,4,0,-36);g.moveTo(0,22);g.quadraticCurveTo(14,2,18,-20);g.moveTo(0,22);g.quadraticCurveTo(-14,2,-18,-20);g.stroke();
+ g.restore();return ctex(c);
+}
+function makeBlossomTex(){
+ const c=canvasOf(192,192),g=c.getContext('2d');
+ g.save();g.translate(96,96);
+ // Soft romantic moonlight halo behind the blossom
+ const halo=g.createRadialGradient(0,0,8,0,0,88);
+ halo.addColorStop(0,'rgba(255,228,248,.48)');halo.addColorStop(.55,'rgba(196,144,255,.18)');halo.addColorStop(1,'rgba(180,120,255,0)');
+ g.fillStyle=halo;g.beginPath();g.arc(0,0,88,0,TAU);g.fill();
+ // 5 ruffled watercolor sakura / lavender-rose petals
+ for(let i=0;i<5;i++){
+  g.save();g.rotate(i*TAU/5);
+  const pg=g.createRadialGradient(0,-14,4,0,-38,56);
+  pg.addColorStop(0,'rgba(255,246,252,.98)');pg.addColorStop(.45,'rgba(255,196,232,.92)');
+  pg.addColorStop(.82,'rgba(206,154,255,.82)');pg.addColorStop(1,'rgba(176,120,255,.12)');
+  g.fillStyle=pg;
+  g.beginPath();
+  g.moveTo(0,-4);g.bezierCurveTo(26,-16,34,-54,8,-74);g.quadraticCurveTo(0,-64,-8,-74);
+  g.bezierCurveTo(-34,-54,-26,-16,0,-4);g.closePath();g.fill();
+  g.strokeStyle='rgba(255,244,255,.45)';g.lineWidth=1.2;g.stroke();
+  g.restore();
+ }
+ // Warm champagne-gold stamen filaments & luminous heart
+ for(let i=0;i<10;i++){
+  const a=i*TAU/10,r=17+(i%2)*5;
+  g.strokeStyle='rgba(255,228,166,.78)';g.lineWidth=1.2;
+  g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*r,Math.sin(a)*r);g.stroke();
+  g.fillStyle='#fff6d4';g.beginPath();g.arc(Math.cos(a)*r,Math.sin(a)*r,2.2,0,TAU);g.fill();
+ }
+ const ctr=g.createRadialGradient(0,0,0,0,0,12);ctr.addColorStop(0,'#fff8e0');ctr.addColorStop(1,'rgba(255,204,132,0)');
+ g.fillStyle=ctr;g.beginPath();g.arc(0,0,12,0,TAU);g.fill();
+ g.restore();return ctex(c);
+}
+const petalGeo=new THREE.PlaneGeometry(.42,.42);
+const petalMesh=new THREE.InstancedMesh(petalGeo,new THREE.MeshBasicMaterial({map:makePetalTex(),transparent:true,opacity:.88,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}),PETAL_N);
+const petalData=[],petalPal=[0xffd4ee,0xf2c6ff,0xffe6d4,0xe0bcff];
+for(let i=0;i<PETAL_N;i++){
+ petalMesh.setColorAt(i,new THREE.Color(petalPal[i%petalPal.length]));
+ petalData.push({a:rnd()*TAU,r:3.2+rnd()*7.4,y:yBase-.1+rnd()*(H+2.0),sp:.10+rnd()*.16,fall:.22+rnd()*.28,rx:rnd()*TAU,ry:rnd()*TAU,s:.68+rnd()*.72});
+}
+petalMesh.frustumCulled=false;treeGroup.add(petalMesh);
+
+const bloomGeo=new THREE.PlaneGeometry(.62,.62);
+const bloomMesh=new THREE.InstancedMesh(bloomGeo,new THREE.MeshBasicMaterial({map:makeBlossomTex(),transparent:true,opacity:.92,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}),BLOOM_N);
+const bloomData=[];
+for(let i=0;i<BLOOM_N;i++){
+ bloomMesh.setColorAt(i,new THREE.Color(i%2?0xffe4f6:0xe8d0ff));
+ bloomData.push({a:i/BLOOM_N*TAU+rnd()*.4,r:3.6+rnd()*6.4,y:yBase+.2+rnd()*(H+1.2),sp:.06+rnd()*.10,bob:rnd()*TAU,s:.68+rnd()*.62});
+}
+bloomMesh.frustumCulled=false;treeGroup.add(bloomMesh);
+
+function makeSnowflakeTex(){
+ const c=canvasOf(128,128),g=c.getContext('2d');
+ drawSnowflake2D(g,64,64,54,'rgba(244,236,255,.95)',3.2);
+ drawSnowflake2D(g,64,64,34,'rgba(214,186,255,.85)',2.0);
+ return ctex(c);
+}
+const snowPlaneGeo=new THREE.PlaneGeometry(.46,.46);
+const snowMesh=new THREE.InstancedMesh(snowPlaneGeo,new THREE.MeshBasicMaterial({map:makeSnowflakeTex(),transparent:true,opacity:.84,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}),SNOW_N);
+const snowData=[];
+for(let i=0;i<SNOW_N;i++){
+ snowData.push({a:rnd()*TAU,r:3.6+rnd()*8.6,y:yBase+rnd()*(H+3.0),sp:-(.07+rnd()*.13),fall:.28+rnd()*.38,ph:rnd()*TAU,s:.58+rnd()*.82});
+}
+snowMesh.frustumCulled=false;treeGroup.add(snowMesh);
+function updateFestiveAir(vis){
+ petalMesh.visible=bloomMesh.visible=snowMesh.visible=vis>.02;
+ if(vis<=.02)return;
+ for(let i=0;i<PETAL_N;i++){
+  const p=petalData[i],a=p.a+T*p.sp,rad=p.r+Math.sin(T*.55+p.rx)*.52;
+  const yy=yBase-.2+(((p.y-yBase-T*p.fall)%(H+2.2)+(H+2.2))%(H+2.2));
+  _e.set(p.rx+T*.95,p.ry+T*.82,Math.sin(T*1.3+i)*.9);_q.setFromEuler(_e);
+  _M.compose(_p.set(Math.cos(a)*rad,yy,Math.sin(a)*rad),_q,_S.setScalar(p.s*vis));
+  petalMesh.setMatrixAt(i,_M);
+ }
+ petalMesh.instanceMatrix.needsUpdate=true;
+ for(let i=0;i<BLOOM_N;i++){
+  const b=bloomData[i],a=b.a+T*b.sp,rad=b.r+Math.sin(T*.42+b.bob)*.45;
+  const yy=b.y+Math.sin(T*.75+b.bob)*.48;
+  _e.set(Math.sin(T*.55+b.bob)*.38,a+Math.sin(T*.4+b.bob)*.6,T*.35+b.bob);_q.setFromEuler(_e);
+  _M.compose(_p.set(Math.cos(a)*rad,yy,Math.sin(a)*rad),_q,_S.setScalar(b.s*(.9+.14*Math.sin(T*1.6+b.bob))*vis));
+  bloomMesh.setMatrixAt(i,_M);
+ }
+ bloomMesh.instanceMatrix.needsUpdate=true;
+ for(let i=0;i<SNOW_N;i++){
+  const s=snowData[i],a=s.a+T*s.sp,rad=s.r+Math.cos(T*.45+s.ph)*.38;
+  const yy=yBase-.2+(((s.y-yBase-T*s.fall)%(H+3)+(H+3))%(H+3));
+  _e.set(Math.sin(T*.7+s.ph)*.5,a+T*.6,T*.9+s.ph);_q.setFromEuler(_e);
+  _M.compose(_p.set(Math.cos(a)*rad,yy,Math.sin(a)*rad),_q,_S.setScalar(s.s*vis));
+  snowMesh.setMatrixAt(i,_M);
+ }
+ snowMesh.instanceMatrix.needsUpdate=true;
 }
 
 // Fine Pinpoint Generative Stardust Snow & Violet-Laser Micro-Sparks (NO clunky blurry bokeh balls!)
@@ -1562,39 +1850,50 @@ starGroup.add(new THREE.Mesh(new THREE.ExtrudeGeometry(stShape,{depth:.06,bevelE
 const starHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:crossTex,color:0xe8d8ff,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:0}));
 starGroup.add(starHalo);starGroup.position.set(treeBendX(1)+.04,yTop+.34,treeBendZ(1));treeGroup.add(starGroup);
 
-// ========== DELICATE ROUNDED CRYSTAL-GLASS ORBITING PHOTO PETALS (petite, graceful, non-boxy!) ==========
-const PH_GEO=new THREE.PlaneGeometry(.84,1.04),photoGroup=new THREE.Group();treeGroup.add(photoGroup);
+// ========== ASPECT-ADAPTIVE LUMINOUS CRYSTAL PHOTO CARDS (always facing camera, crystal clear, effortless to open!) ==========
+const photoGroup=new THREE.Group();treeGroup.add(photoGroup);
 let photoItems=[],cards=[];
 function wrapLines(g,text,maxW){const out=[];for(const p of String(text||'').split('\n')){let l='';for(const ch of p){if(g.measureText(l+ch).width>maxW&&l){out.push(l);l=ch}else l+=ch}out.push(l)}return out}
 function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);g.lineTo(x+r,y+h);g.quadraticCurveTo(x,y+h,x,y+h-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath()}
-function makeFront(src,date){
- const c=canvasOf(360,446),g=c.getContext('2d');
- g.clearRect(0,0,360,446);
- // Smooth rounded translucent lilac-crystal petal card (transparent outside corners — NO boxy square frame!)
- rrect(g,8,8,344,430,44);
- const bg=g.createLinearGradient(0,0,360,446);bg.addColorStop(0,'rgba(36,24,62,.82)');bg.addColorStop(1,'rgba(16,11,32,.88)');
+function cardDims(src){
+ const sw=src.naturalWidth||src.width||420,sh=src.naturalHeight||src.height||520;
+ const asp=clamp(sw/sh,.68,1.52);
+ const pW=asp>=1?420:Math.round(420*asp),pH=asp>=1?Math.round(420/asp):420;
+ const pad=20,foot=68,W=pW+pad*2,H=pH+pad+foot;
+ // World size (~1.38x larger so every orbiting photo is vivid & legible at a glance!)
+ const baseArea=1.34,cAsp=W/H,wW=Math.sqrt(baseArea*cAsp),wH=wW/cAsp;
+ return{W,H,pW,pH,pad,foot,wW,wH};
+}
+function makeFront(src,date,dm){
+ const{W,H,pW,pH,pad}=dm,c=canvasOf(W,H),g=c.getContext('2d');
+ g.clearRect(0,0,W,H);
+ rrect(g,6,6,W-12,H-12,34);
+ const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'rgba(44,28,76,.90)');bg.addColorStop(1,'rgba(18,12,36,.94)');
  g.fillStyle=bg;g.fill();
- // Rounded clipped photo inset
- g.save();rrect(g,22,22,316,336,30);g.clip();g.drawImage(src,22,22,316,336);
- const sheen=g.createLinearGradient(0,22,316,180);sheen.addColorStop(0,'rgba(245,235,255,.16)');sheen.addColorStop(1,'rgba(245,235,255,0)');
- g.fillStyle=sheen;g.fillRect(22,22,316,336);g.restore();
- // Ultra-thin frosted lavender-silver crystal rim
- rrect(g,8,8,344,430,44);g.strokeStyle='rgba(222,200,255,.72)';g.lineWidth=2.6;g.stroke();
- g.textAlign='center';g.fillStyle='rgba(238,226,255,.92)';g.font='italic 20px Georgia,serif';g.fillText(date||'2026.12.25',180,398);
- g.fillStyle='rgba(196,170,248,.68)';g.font='12px Georgia,serif';g.fillText('✦  2026 圣诞快乐  ✦',180,422);
+ // Exact natural aspect-matched photo inset with gentle cover-fit (ZERO stretching, ZERO harsh square cropping!)
+ const sw=src.naturalWidth||src.width||pW,sh=src.naturalHeight||src.height||pH;
+ const sc=Math.max(pW/sw,pH/sh),dw=sw*sc,dh=sh*sc,dx=pad+(pW-dw)/2,dy=pad+(pH-dh)/2;
+ g.save();rrect(g,pad,pad,pW,pH,22);g.clip();g.drawImage(src,dx,dy,dw,dh);
+ const sheen=g.createLinearGradient(0,pad,W,pad+pH*.45);sheen.addColorStop(0,'rgba(255,248,255,.14)');sheen.addColorStop(1,'rgba(255,248,255,0)');
+ g.fillStyle=sheen;g.fillRect(pad,pad,pW,pH);g.restore();
+ // Crisp luminous pearl-lavender & champagne-gold crystal rim
+ rrect(g,6,6,W-12,H-12,34);g.strokeStyle='rgba(238,218,255,.86)';g.lineWidth=3.0;g.stroke();
+ rrect(g,pad,pad,pW,pH,22);g.strokeStyle='rgba(248,224,174,.45)';g.lineWidth=1.5;g.stroke();
+ g.textAlign='center';g.fillStyle='rgba(248,240,255,.96)';g.font='italic 20px Georgia,serif';g.fillText(date||'2026.12.25',W/2,H-36);
+ g.fillStyle='rgba(218,192,255,.78)';g.font='12px Georgia,serif';g.fillText('✦  轻点翻看背面寄语  ✦',W/2,H-14);
  return c;
 }
-function makeBack(caption,date){
- const c=canvasOf(360,446),g=c.getContext('2d');
- g.clearRect(0,0,360,446);
- rrect(g,8,8,344,430,44);
- const bg=g.createLinearGradient(0,0,360,446);bg.addColorStop(0,'rgba(34,20,60,.92)');bg.addColorStop(1,'rgba(14,8,28,.95)');
+function makeBack(caption,date,dm){
+ const{W,H}=dm,c=canvasOf(W,H),g=c.getContext('2d');
+ g.clearRect(0,0,W,H);
+ rrect(g,6,6,W-12,H-12,34);
+ const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'rgba(38,22,68,.95)');bg.addColorStop(1,'rgba(14,8,30,.97)');
  g.fillStyle=bg;g.fill();
- g.strokeStyle='rgba(220,196,255,.72)';g.lineWidth=2.4;g.stroke();
- rrect(g,24,24,312,398,32);g.strokeStyle='rgba(210,180,255,.32)';g.lineWidth=1.2;g.stroke();
- g.textAlign='center';g.fillStyle='#f4ecff';g.font='24px "Songti SC","PingFang SC",serif';
- const ls=wrapLines(g,caption||'2026 圣诞快乐',255),y0=208-ls.length*20;ls.forEach((l,i)=>g.fillText(l,180,y0+i*40));
- g.fillStyle='#cbb4f4';g.font='italic 18px Georgia,serif';g.fillText(date||'2026.12.25',180,384);g.fillText('✦',180,70);
+ g.strokeStyle='rgba(236,214,255,.82)';g.lineWidth=2.6;g.stroke();
+ rrect(g,20,20,W-40,H-40,24);g.strokeStyle='rgba(246,216,158,.38)';g.lineWidth=1.3;g.stroke();
+ g.textAlign='center';g.fillStyle='#f8f2ff';g.font='24px "Songti SC","PingFang SC",serif';
+ const ls=wrapLines(g,caption||'2026 圣诞快乐',W-96),y0=H*.48-(ls.length-1)*20;ls.forEach((l,i)=>g.fillText(l,W/2,y0+i*40));
+ g.fillStyle='#dfd0ff';g.font='italic 18px Georgia,serif';g.fillText(date||'2026.12.25',W/2,H-48);g.fillText('✦',W/2,64);
  return c;
 }
 // Painterly High-Res Dreamy Purple-Cosmos & Winter Art Placeholders (ZERO crude geometric shapes!)
@@ -1658,7 +1957,7 @@ function presetArt(k){
  }
  return c;
 }
-const PRESETS=[['宇宙里为你亮起的星','2025.12.24'],['星鲸游过的冬夜','2025.12.24'],['礼物不及你如期而至','2025.12.25'],['雪夜小屋灯火长明','2025.12.23'],['抬头见满天星光','2025.12.24'],['树下等你，圣诞快乐','2025.12.25']];
+const PRESETS=[['圣诞的每一片雪花，都是冬天的来信','2026.12.24'],['星夜展开，仿佛一首看得见的颂歌','2026.12.24'],['小小的树，更像一朵花','2026.12.25'],['雪落地之前，灯熄灭的瞬间','2026.12.23'],['雪花纷落一身，平安喜乐伴此晨','2026.12.24'],['愿你抬头有星光，所遇皆温柔','2026.12.25']];
 presetThumbs=PRESETS.map(([caption,date],i)=>({dataUrl:presetArt(i).toDataURL(FMT,.82),caption,date}));
 
 async function syncPhotos3D(){
@@ -1669,13 +1968,14 @@ async function syncPhotos3D(){
  for(let i=0;i<n;i++){
   const r=list[i];let src=r.art;
   if(!src){try{src=await loadImg(r.dataUrl)}catch{continue}}
-  const mk=cv=>new THREE.Mesh(PH_GEO,new THREE.MeshBasicMaterial({map:ctex(cv),transparent:true,opacity:.92}));
-  const f=mk(makeFront(src,r.date)),b=mk(makeBack(r.caption,r.date)),g=new THREE.Group();
-  const aura=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xb884ff,transparent:true,opacity:.24,blending:THREE.AdditiveBlending,depthWrite:false}));
-  aura.scale.set(1.45,1.72,1);aura.position.z=-.02;
-  f.position.z=.006;b.position.z=-.006;b.rotation.y=Math.PI;g.add(aura,f,b);photoGroup.add(g);
-  const ang=i/n*TAU,orbR=7.3,yOff=Math.sin(ang*2)*1.45+1.35;
-  const it={id:i,ang,orbR,yOff,f:0,ft:0,fl:0,flT:0,obj:g,cur:new THREE.Vector3()};
+  const dm=cardDims(src),geo=new THREE.PlaneGeometry(dm.wW,dm.wH);
+  const mk=cv=>new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:ctex(cv),transparent:true,opacity:.98}));
+  const f=mk(makeFront(src,r.date,dm)),b=mk(makeBack(r.caption,r.date,dm)),g=new THREE.Group();
+  const aura=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xc898ff,transparent:true,opacity:.34,blending:THREE.AdditiveBlending,depthWrite:false}));
+  aura.scale.set(dm.wW*1.65,dm.wH*1.65,1);aura.position.z=-.025;
+  f.position.z=.008;b.position.z=-.008;b.rotation.y=Math.PI;g.add(aura,f,b);photoGroup.add(g);
+  const ang=i/n*TAU,orbR=7.45,yOff=Math.sin(ang*2)*1.55+1.45;
+  const it={id:i,ang,orbR,yOff,wW:dm.wW,wH:dm.wH,f:0,ft:0,fl:0,flT:0,obj:g,cur:new THREE.Vector3()};
   photoItems.push(it);f.userData.it=b.userData.it=it;cards.push(f,b);
  }
 }
@@ -1727,7 +2027,7 @@ const rockets=[];
 function burstFirework(x,y,z,big=true,palIdx=rnd()*FW_PAL.length|0,style=fwStyleSeq++%5){
  const pal=FW_PAL[palIdx%FW_PAL.length];
  playFireworkPop(big);
- spawnFlash(x,y,z,pal[1],big?9.2:6.5);
+ spawnFlash(x,y,z,pal[1],big?4.4:3.2);
  const scale=big?1:.74;
  if(style===0){
   // 1. BROCADE GOLD / AMETHYST WILLOW (long drooping comet tails with late-life golden crackle!)
@@ -1789,7 +2089,7 @@ function updFireworks(dt){
   if(f.life<=0)continue;
   f.life-=dt*3.2;
   if(f.life<=0){f.sp.visible=false}
-  else{const p=1-f.life;f.sp.scale.setScalar(f.maxS*(.35+p*.85));f.sp.material.opacity=Math.pow(f.life,1.8)*.42}
+  else{const p=1-f.life;f.sp.scale.setScalar(f.maxS*(.45+p*.65));f.sp.material.opacity=Math.pow(f.life,2.0)*.20}
  }
  for(let i=rockets.length-1;i>=0;i--){
   const r=rockets[i];r.t+=dt;r.vy-=3.6*dt;
@@ -1830,6 +2130,143 @@ function updFireworks(dt){
  if(!anyAlive&&!rockets.length)fwDirty=false;
 }
 
+// ========== RAZOR-FINE EXQUISITE ANDROMEDA METEOR SHOWER (Crisp Silver-Diamond Needle Streaks + Delicate Wake, ZERO Bloated Glow Orbs!) ==========
+const MET_N=16,metPool=[],metGroup=new THREE.Group();scene.add(metGroup);
+const MET_COLS=[
+ [new THREE.Color(1.04,1.06,1.14),new THREE.Color(.46,.86,1.08),new THREE.Color(.48,.26,.92)], // Crisp Diamond -> Ice Cyan -> Deep Violet
+ [new THREE.Color(1.06,1.02,1.12),new THREE.Color(.94,.68,1.08),new THREE.Color(.54,.28,.94)], // Moonlight Pearl -> Soft Lilac -> Amethyst
+ [new THREE.Color(1.08,.98,.82),new THREE.Color(.92,.76,1.04),new THREE.Color(.48,.26,.88)]   // Champagne Whisper -> Wisteria -> Indigo
+];
+const MET_VERT=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const MET_FRAG=`varying vec2 vUv;uniform float uT,uOp,uSeed;uniform vec3 uC0,uC1,uC2;
+void main(){
+ float x=vUv.x,y=(vUv.y-.5)*2.;
+ // Ultra-fine needle-sharp aerodynamic taper (ZERO wide light-pollution bar!)
+ float halfW=mix(.05,.62,pow(x,1.55))*smoothstep(1.0,.94,x);
+ float dy=abs(y)/max(halfW,.001);
+ float core=exp(-dy*dy*38.)*smoothstep(.08,.96,x);
+ float wave=.88+.12*sin(x*32.-uT*24.+uSeed);
+ float veil=exp(-dy*dy*7.5)*pow(x,1.35)*wave*.32;
+ vec3 col=mix(uC2,uC1,smoothstep(.08,.62,x));
+ col=mix(col,uC0,smoothstep(.62,.96,x));
+ float a=(core*.95+veil)*smoothstep(0.,.12,x)*smoothstep(1.0,.95,x)*uOp;
+ if(a<.004)discard;
+ gl_FragColor=vec4(col*(1.+core*.22),a);
+}`;
+const metQuadGeo=new THREE.PlaneGeometry(1,1);
+for(let i=0;i<MET_N;i++){
+ const mat=new THREE.ShaderMaterial({
+  uniforms:{uT:U.uT,uOp:{value:0},uSeed:{value:rnd()*20},uC0:{value:MET_COLS[0][0].clone()},uC1:{value:MET_COLS[0][1].clone()},uC2:{value:MET_COLS[0][2].clone()}},
+  vertexShader:MET_VERT,fragmentShader:MET_FRAG,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide
+ });
+ const beam=new THREE.Mesh(metQuadGeo,mat);beam.frustumCulled=false;beam.visible=false;metGroup.add(beam);
+ // Tiny razor-sharp 4-point diamond pinpoint starhead (ZERO big halo orb!)
+ const head=new THREE.Sprite(new THREE.SpriteMaterial({map:crossTex,color:0xffffff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
+ head.visible=false;metGroup.add(head);
+ metPool.push({active:false,t:0,dur:1,p0:new THREE.Vector3(),vel:new THREE.Vector3(),dir:new THREE.Vector3(),len:11,w:.18,beam,mat,head,headSz:.85,pi:0,sparkAcc:0});
+}
+// Ultra-fine twinkling diamond stardust embers shed delicately along each meteor's path!
+const MW_N=mobile?180:320,mwP=new Float32Array(MW_N*3),mwV=new Float32Array(MW_N*3),mwC=new Float32Array(MW_N*3),mwM=new Float32Array(MW_N*4),mwAl=new Float32Array(MW_N),mwSz=new Float32Array(MW_N);
+let mwHead=0,mwDirty=false;
+const mwGeo=new THREE.BufferGeometry();
+mwGeo.setAttribute('position',new THREE.BufferAttribute(mwP,3));mwGeo.setAttribute('aCol',new THREE.BufferAttribute(mwC,3));
+mwGeo.setAttribute('aAl',new THREE.BufferAttribute(mwAl,1));mwGeo.setAttribute('aSz',new THREE.BufferAttribute(mwSz,1));
+const mwPts=new THREE.Points(mwGeo,new THREE.ShaderMaterial({
+ uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+ fragmentShader:`varying vec3 vC;varying float vA;void main(){vec2 uv=gl_PointCoord-.5;float r2=dot(uv,uv);if(r2>.25)discard;float core=exp(-r2*76.);float glow=exp(-r2*18.)*.28;gl_FragColor=vec4(vC*(1.+core*.35),(core+glow)*vA);}`,
+ vertexShader:`attribute vec3 aCol;attribute float aAl,aSz;uniform float uPx;varying vec3 vC;varying float vA;
+ void main(){if(aAl<=.002){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=0.;vA=0.;vC=vec3(0.);return;}
+  vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=clamp(aSz*uPx/-mv.z,1.0,7.5);gl_Position=projectionMatrix*mv;vC=aCol;vA=aAl;}`
+}));
+mwPts.frustumCulled=false;metGroup.add(mwPts);
+function spawnMeteorDust(x,y,z,vx,vy,vz,col,life,sz){
+ const i=mwHead++%MW_N;
+ mwP.set([x,y,z],i*3);mwV.set([vx,vy,vz],i*3);mwC.set([col.r,col.g,col.b],i*3);mwM.set([1,1/life,sz,rnd()*TAU],i*4);mwAl[i]=1;mwSz[i]=sz;
+ mwDirty=true;
+}
+const _mFwd=new THREE.Vector3(),_mRight=new THREE.Vector3(),_mUp=new THREE.Vector3(),_mDir=new THREE.Vector3(),_mP=new THREE.Vector3(),_mToCam=new THREE.Vector3(),_mSide=new THREE.Vector3(),_mNorm=new THREE.Vector3(),_mMat=new THREE.Matrix4();
+function spawnMeteor(ox=null,oy=null,big=false){
+ const m=metPool.find(v=>!v.active)||metPool[0];
+ camera.getWorldDirection(_mFwd);
+ _mRight.set(1,0,0).applyQuaternion(camera.quaternion);
+ _mUp.set(0,1,0).applyQuaternion(camera.quaternion);
+ const rx=ox!=null?ox:(-6+rnd()*36);
+ const ry=oy!=null?oy:(9+rnd()*18);
+ const depth=44+rnd()*20;
+ m.p0.copy(camera.position).addScaledVector(_mFwd,depth).addScaledVector(_mRight,rx).addScaledVector(_mUp,ry);
+ const spd=(big?36:28)+rnd()*12;
+ _mDir.copy(_mRight).multiplyScalar(-.82-(rnd()-.5)*.06).addScaledVector(_mUp,-.54-(rnd()-.5)*.05).addScaledVector(_mFwd,(rnd()-.5)*.06).normalize();
+ m.dir.copy(_mDir);m.vel.copy(_mDir).multiplyScalar(spd);
+ m.dur=(big?1.18:.92)+rnd()*.38;
+ m.len=(big?14.5:10.0)+rnd()*4.2;
+ // Razor-fine needle width (0.14 - 0.24) & tiny pinpoint diamond head (0.72 - 1.15) — ZERO light pollution!
+ m.w=big?(.21+rnd()*.05):(.14+rnd()*.04);
+ const pi=rnd()*MET_COLS.length|0;m.pi=pi;
+ m.mat.uniforms.uC0.value.copy(MET_COLS[pi][0]);m.mat.uniforms.uC1.value.copy(MET_COLS[pi][1]);m.mat.uniforms.uC2.value.copy(MET_COLS[pi][2]);
+ m.head.material.color.copy(MET_COLS[pi][0]);
+ m.headSz=big?(.98+rnd()*.24):(.68+rnd()*.18);
+ m.t=0;m.sparkAcc=0;m.active=true;m.beam.visible=true;m.head.visible=true;
+}
+function launchMeteorShower(count=6,centerX=null,centerY=null){
+ // 100% silent, serene meteors — zero jarring metallic chimes clashing with the BGM!
+ for(let i=0;i<count;i++){
+  setTimeout(()=>{
+   const ox=centerX!=null?(centerX+(rnd()-.5)*14):(-4+rnd()*38);
+   const oy=centerY!=null?(centerY+(rnd()-.5)*8):(10+rnd()*17);
+   spawnMeteor(ox,oy,i<2);
+  },i*(count>4?195:240)+rnd()*80);
+ }
+}
+function updMeteors(dt){
+ for(const m of metPool){
+  if(!m.active)continue;
+  m.t+=dt;
+  const p=m.t/m.dur;
+  if(p>=1){m.active=false;m.beam.visible=false;m.head.visible=false;continue}
+  const env=Math.sin(Math.pow(p,.72)*Math.PI);
+  _mP.copy(m.p0).addScaledVector(m.vel,m.t);
+  _mP.y-=.85*m.t*m.t;
+  m.head.position.copy(_mP);
+  m.head.scale.setScalar(m.headSz*(.5+.5*env));
+  m.head.material.opacity=env*.92;
+  m.head.material.rotation=T*1.6+m.pi;
+  // Whisper-delicate micro-diamond wake (sparse, razor-tiny, never muddy!)
+  m.sparkAcc+=dt*(mobile?12:20);
+  while(m.sparkAcc>=1&&p<.82){
+   m.sparkAcc-=1;
+   const back=rnd()*m.len*.32,pal=MET_COLS[m.pi];
+   spawnMeteorDust(
+    _mP.x-m.dir.x*back+(rnd()-.5)*.16,_mP.y-m.dir.y*back+(rnd()-.5)*.16,_mP.z-m.dir.z*back+(rnd()-.5)*.16,
+    m.vel.x*.04+(rnd()-.5)*.7,m.vel.y*.04-.4-rnd()*.5,m.vel.z*.04+(rnd()-.5)*.7,
+    rnd()<.5?pal[0]:pal[1],.65+rnd()*.6,.024+rnd()*.022
+   );
+  }
+  const curLen=m.len*Math.min(1,p*2.8)*(1-p*.24);
+  m.beam.position.copy(_mP).addScaledVector(m.dir,-curLen*.48);
+  _mToCam.subVectors(camera.position,m.beam.position).normalize();
+  _mSide.crossVectors(_mToCam,m.dir).normalize();
+  _mNorm.crossVectors(m.dir,_mSide).normalize();
+  _mMat.makeBasis(m.dir,_mSide,_mNorm);
+  m.beam.quaternion.setFromRotationMatrix(_mMat);
+  m.beam.scale.set(curLen,m.w*(.75+.25*env),1);
+  m.mat.uniforms.uOp.value=env*.90;
+ }
+ if(!mwDirty)return;
+ let any=false;const drag=Math.pow(.95,dt*60);
+ for(let i=0;i<MW_N;i++){
+  const idx=i*4,life=mwM[idx];
+  if(life<=0){mwAl[i]=0;continue}
+  any=true;
+  const nl=life-dt*mwM[idx+1];mwM[idx]=nl;
+  mwV[i*3]*=drag;mwV[i*3+1]=mwV[i*3+1]*drag-.38*dt;mwV[i*3+2]*=drag;
+  mwP[i*3]+=mwV[i*3]*dt;mwP[i*3+1]+=mwV[i*3+1]*dt;mwP[i*3+2]+=mwV[i*3+2]*dt;
+  const tw=.45+.55*Math.pow(Math.max(0,Math.sin(T*20+mwM[idx+3]*5)),2);
+  mwAl[i]=Math.pow(clamp(nl),1.25)*tw*.85;
+ }
+ mwGeo.attributes.position.needsUpdate=mwGeo.attributes.aAl.needsUpdate=mwGeo.attributes.aCol.needsUpdate=mwGeo.attributes.aSz.needsUpdate=true;
+ if(!any)mwDirty=false;
+}
+
 // ---------- 5-Act Director Controller ----------
 function setStage(st){
  S.stage=st;S.tStage=0;
@@ -1838,37 +2275,96 @@ function setStage(st){
 function openEnvelope(){
  if(S.stage!=='env')return;
  setStage('opening');playPaperOpen();
- for(let i=0;i<70;i++)spawnSpark(0,-.25,.35,(rnd()-.5)*4.8,1.2+rnd()*3.8,(rnd()-.5)*3,[1.1,.84,.42],1.0+rnd()*.55,.15,.94);
 }
 function startWhaleVoyage(){
  unfocus();albumModal.classList.remove('show');
  whaleClock=0;S.yaw=0;S.pitch=.08;S.zoom=1;S.explode=0;S.explodeT=0;U.uExplode.value=0;
  envGroup.visible=false;treeGroup.visible=true;photoGroup.visible=false;sigbox.classList.remove('draw');
- U.uAppear.value=0;U.uMorph.value=0;starGroup.scale.setScalar(0);treeBaseGroup.scale.setScalar(0);treeBaseGroup.visible=false;S.lastBaub=-1;floorGlow.material.opacity=0;
+ U.uAppear.value=0;U.uMorph.value=0;starGroup.scale.setScalar(0);treeBaseGroup.scale.setScalar(0);treeBaseGroup.visible=false;updateFestiveAir(0);S.lastBaub=-1;floorGlow.material.opacity=0;
  setStage('whale');playWhaleChime();
 }
+// ---------- 48-Quote Non-Repeating Shuffled Starlight Whispers (First 6 Core Gems Lead, Zero Repeats Across All 48!) ----------
+let wspDeck=[],wspPtr=0,wspSide=0,wspTimer=3.2;
+function shuffleArr(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=(rnd()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function resetWhisperDeck(){
+ if(D.whispers&&D.whispers.length){wspDeck=shuffleArr(D.whispers)}
+ else{wspDeck=[...shuffleArr(CORE_WHISPERS),...shuffleArr(DEF_WHISPERS.slice(CORE_WHISPERS.length))]}
+ wspPtr=0;
+}
+resetWhisperDeck();
+function nextWhisperText(){
+ if(!wspDeck.length||wspPtr>=wspDeck.length)resetWhisperDeck();
+ return wspDeck[wspPtr++];
+}
+let wspSwapT=null;
+function spawnWhisper(text,sx=null,sy=null,isFw=false){
+ if(S.stage!=='tree'||S.focus||albumModal.classList.contains('show'))return;
+ const msg=text||nextWhisperText();
+ clearTimeout(wspSwapT);
+ // Cleanly fade out any previous quote first so TWO quotes NEVER overlap!
+ const hadOld=whisperLayer.querySelectorAll('.wsp').length>0;
+ whisperLayer.querySelectorAll('.wsp').forEach(el=>{el.classList.remove('on');el.classList.add('out');setTimeout(()=>el.remove(),580)});
+ const mount=()=>{
+  if(S.stage!=='tree'||S.focus||albumModal.classList.contains('show'))return;
+  const el=document.createElement('div');el.className='wsp'+(isFw?' fw':'');el.textContent=msg;
+  const w=innerWidth,h=innerHeight,narrow=w<=980&&h>540,shortL=h<=540&&w>h;
+  let px,py;
+  if(narrow){
+   // Portrait Phone & iPad: harmonious centered upper starry sky zone (below #camBar, cleanly above the tree crown!)
+   px=w*.5;py=w<=640?148:Math.max(176,h*.165);
+  }else{
+   // Desktop / Tablet / Phone Landscape: symmetrical Golden-Ratio Left & Right editorial negative-space zones!
+   const useLeft=sx!=null?(sx<w*.5):((wspSide=1-wspSide)===1);
+   const margin=clamp(w*.165,132,235);
+   px=useLeft?margin:(w-margin);
+   py=shortL?h*.38:(useLeft?h*.36:h*.42);
+  }
+  el.style.left=px.toFixed(1)+'px';el.style.top=py.toFixed(1)+'px';
+  whisperLayer.appendChild(el);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
+  const holdMs=msg.length>26?7600:(isFw?6400:6800);
+  setTimeout(()=>{el.classList.remove('on');el.classList.add('out');setTimeout(()=>el.remove(),600)},holdMs);
+ };
+ if(hadOld)wspSwapT=setTimeout(mount,360);
+ else mount();
+}
+function tickWhispers(dt){
+ if(S.stage!=='tree'||S.focus||albumModal.classList.contains('show'))return;
+ wspTimer-=dt;
+ if(wspTimer<=0){wspTimer=10.6;spawnWhisper(null,null,null,false)}
+}
+
 function replayAll(){
- unfocus();albumModal.classList.remove('show');
+ unfocus();albumModal.classList.remove('show');whisperLayer.innerHTML='';wspTimer=2.8;
  setStage('env');S.yaw=0;S.pitch=.04;S.vYaw=0;S.zoom=1;S.camManual=false;S.halo=0;S.haloT=0;S.explode=0;S.explodeT=0;
  envGroup.visible=true;envGroup.position.set(0,0,0);envGroup.rotation.set(0,0,0);envGroup.scale.setScalar(1);
- flapPivot.rotation.x=0;flapPivot.position.z=.052;
+ envShell.position.set(0,0,0);envShell.rotation.set(0,0,0);
+ flapPivot.rotation.x=0;flapPivot.position.z=.068;
  sealGroup.visible=true;sealGroup.position.set(0,-EH*.56,.03);sealGroup.scale.setScalar(1);
  sealLeft.position.set(0,0,0);sealLeft.rotation.set(0,0,0);sealRight.position.set(0,0,0);sealRight.rotation.set(0,0,0);
  tearStrip.visible=true;tearStrip.scale.x=1;tearStrip.position.x=0;ripSpark.material.opacity=0;
- letterCard.position.set(0,-.02,0);letterCard.rotation.set(0,0,0);letterGlow.material.opacity=0;
+ letterCard.position.set(0,-.08,.006);letterCard.rotation.set(0,0,0);letterGlow.material.opacity=0;
+ KEEPSAKES.forEach(k=>{k.m.position.set(0,-.14,k.z0);k.m.rotation.set(0,0,0)});
  treeGroup.visible=false;cornerStar.material.opacity=0;sigbox.classList.remove('draw');
  U.uAppear.value=0;U.uMorph.value=0;U.uExplode.value=0;treeBaseGroup.scale.setScalar(0);treeBaseGroup.visible=false;S.lastBaub=-1;floorGlow.material.opacity=0;
  setCamMode('orbit');
 }
 $('#bReplay').onclick=replayAll;
+$('#bMeteor').onclick=()=>{
+ initAudio();
+ // Manual Crisp Razor-Fine Andromeda Meteor Shower (zero conflict with fireworks!)
+ launchMeteorShower(6,null,null,true);
+ wspTimer=10.8;
+ setTimeout(()=>{if(S.stage==='tree'&&!S.focus)spawnWhisper(null,null,null,true)},480);
+};
 $('#bFire').onclick=()=>{
  initAudio();
- // Launch a 3-shell synchronized realistic grand firework volley right in front of the current camera heading!
+ // Manual Crisp 3-Shell Realistic Firework Volley (independent of meteors — zero conflict even if both pressed!)
  camera.getWorldDirection(_d);_r.set(1,0,0).applyQuaternion(camera.quaternion);
- [[-8,7.5,0],[8,8.5,240],[0,10.5,520]].forEach(([ox,oy,delay])=>{
+ [[-9.5,8.2,0],[9.5,9.0,260],[0,11.2,540]].forEach(([ox,oy,delay])=>{
   setTimeout(()=>{
-   const p=_p.copy(camera.position).addScaledVector(_d,29).addScaledVector(_r,ox);
-   launchFirework(p.x,oy+rnd()*3.2,p.z,true);
+   const p=_p.copy(camera.position).addScaledVector(_d,30).addScaledVector(_r,ox);
+   launchFirework(p.x,oy+rnd()*2.6,p.z,true);
   },delay);
  });
 };
@@ -1900,9 +2396,9 @@ camBar.onclick=e=>{const b=e.target.closest('button');if(b)setCamMode(b.dataset.
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),_p=new THREE.Vector3(),_d=new THREE.Vector3(),_r=new THREE.Vector3();
 function toWorldZ(sx,sy,zPlane,out){ndc.set(sx/innerWidth*2-1,-sy/innerHeight*2+1);ray.setFromCamera(ndc,camera);const o=ray.ray.origin,d=ray.ray.direction;return out.copy(o).addScaledVector(d,(zPlane-o.z)/d.z)}
 function pickCard(x,y){ndc.set(x/innerWidth*2-1,-y/innerHeight*2+1);ray.setFromCamera(ndc,camera);return ray.intersectObjects(cards,false)[0]?.object.userData.it||null}
-function pickNearScreen(sx,sy){
+function pickNearScreen(sx,sy,rad=135){
  const exact=pickCard(sx,sy);if(exact)return exact;
- let best=null,minD=135;const wp=new THREE.Vector3();
+ let best=null,minD=rad;const wp=new THREE.Vector3();
  for(const it of photoItems){
   it.obj.getWorldPosition(wp);wp.project(camera);
   if(wp.z>1)continue;
@@ -1979,12 +2475,12 @@ function stepHands(now,dt){
   G.lostT+=hdt;
   if(G.lostT>.34){
    G.prevX=null;G.pinch=false;G.openHold=Math.max(0,G.openHold-hdt*2);G.closeHold=0;G.hover=null;
-   handCursor.classList.remove('show','pinch');
+   cam.classList.remove('detected');handCursor.classList.remove('show','pinch');
    setHandUI('on','手势待命 · 请伸出手');
   }
   return;
  }
- G.lostT=0;
+ G.lostT=0;cam.classList.add('detected');
  // Draw luminous lavender-silver hand skeleton
  ovx.lineWidth=2;ovx.strokeStyle='rgba(220,192,255,.88)';
  for(const lm of G.list){
@@ -2094,13 +2590,15 @@ function onTap(x,y){
  if(S.stage==='env'){openEnvelope();return}
  if(S.stage==='quote'&&S.tStage>.9){startWhaleVoyage();return}
  if(S.stage!=='tree')return;
- const hit=pickCard(x,y);
+ // Generous tap tolerance makes floating photos effortless to open on phones, iPads & desktops!
+ const hit=pickNearScreen(x,y,mobile?68:44);
  if(S.focus){if(hit===S.focus){S.focus.flT=1-S.focus.flT;chime(hit.id,.08)}else{unfocus();if(hit)focusCard(hit)}return}
  if(hit){focusCard(hit);return}
- // 360°-orbit-aware sky tap -> ALWAYS launches a realistic grand firework right where you tapped from ANY camera angle!
- ndc.set(x/innerWidth*2-1,-y/innerHeight*2+1);ray.setFromCamera(ndc,camera);
- _p.copy(ray.ray.origin).addScaledVector(ray.ray.direction,28+rnd()*6);
- launchFirework(_p.x,clamp(_p.y,1.5,16.5),_p.z,true);
+ // 360°-orbit-aware sky tap -> summons 2 crisp wishing meteors + reveals a fresh shuffled poetic quote!
+ const sxNorm=(x/innerWidth-.5)*2,syNorm=(.5-y/innerHeight)*2;
+ launchMeteorShower(2,sxNorm*18+8,clamp(syNorm*12+12,6,24),true);
+ wspTimer=10.4;
+ setTimeout(()=>{if(S.stage==='tree'&&!S.focus)spawnWhisper(null,x,y,true)},420);
 }
 quoteCurtain.onclick=()=>{if(S.stage==='quote'&&S.tStage>.9)startWhaleVoyage()};
 
@@ -2136,7 +2634,7 @@ function resize(){
  if(S.camMode==='orbit'&&!S.camManual)S.camYT=CAM_PRESETS.orbit.y;
  const vh=2*6.4*th;S.fsc=Math.min(vh*a*(shortLand?.30:.42)/.84,vh*(shortLand?.54:.39)/1.04);
 }
-addEventListener('resize',resize);
+addEventListener('resize',()=>{whisperLayer.innerHTML='';resize()});
 addEventListener('orientationchange',()=>setTimeout(resize,200));
 resize();syncTextUI();
 document.getElementById('boot')?.classList.add('hide');
@@ -2192,32 +2690,49 @@ function frame(now){
   const envDist=Math.max(innerHeight<=540?9.2:8.0,5.6/Math.min(camera.aspect,1.0))*S.zoom;
   setOrbitCam(0,.05,0,envDist,-S.yaw,S.pitch);
  }
- // ACT 1B: Unhurried, Dreamy Physical TEAR-OPEN Sequence (3.85s with silky velvet crossfade into Act 2!)
+ // ACT 1B: Physically Accurate Tear-Open -> Clean Vertical Extraction -> Neatly Arranged 6-Piece Keepsake Flat-Lay!
  else if(S.stage==='opening'){
   S.yaw=lerp(S.yaw,0,Math.min(1,dt*4.5));S.pitch=lerp(S.pitch,.04,Math.min(1,dt*4.5));S.zoom=lerp(S.zoom,1,Math.min(1,dt*4));
-  // 1. Perforated Tear-Strip unhurriedly rips left -> right (0 -> 1.05s)
-  const tearP=smooth(clamp(S.tStage/1.05));
+  // 1. Perforated Tear-Strip rips cleanly left -> right (0 -> 0.90s) with ONE pure starlight glint (ZERO messy particles!)
+  const tearP=smooth(clamp(S.tStage/.90));
   tearStrip.scale.x=Math.max(0,1-tearP);tearStrip.position.x=(EW-.16)*.5*tearP;tearStrip.visible=tearP<.98;
   const rx=lerp(-EW/2,EW/2,tearP);
-  ripSpark.position.set(rx,EH/2-EH*.56,.13);ripSpark.material.opacity=Math.sin(tearP*Math.PI)*.95;
-  if(tearP<.95&&rnd()<.65)spawnSpark(rx,EH/2-EH*.56,.12,(rnd()-.5)*2.4,1.1+rnd()*2.2,1+rnd()*1.8,[1.04,.82,1.16],.75,.08,.94);
-  // 2. Wax seal slowly cracks & splits into two tumbling halves (0.42 -> 1.32s)
-  const splitP=smooth(clamp((S.tStage-.42)/.90));
+  ripSpark.position.set(rx,EH/2-EH*.56,.14);ripSpark.material.opacity=Math.sin(tearP*Math.PI)*.78;
+  // 2. Wax seal cracks & splits cleanly into two halves (0.35 -> 1.15s)
+  const splitP=smooth(clamp((S.tStage-.35)/.80));
   sealLeft.position.set(-splitP*.58,-splitP*.38,splitP*.54);sealLeft.rotation.set(splitP*1.2,splitP*.8,splitP*1.4);
   sealRight.position.set(splitP*.58,-splitP*.38,splitP*.54);sealRight.rotation.set(-splitP*1.1,-splitP*.9,-splitP*1.5);
   sealGroup.scale.setScalar(Math.max(0,1-splitP*1.15));sealGroup.visible=splitP<.92;
-  // 3. Top flap gracefully unfolds 178° behind the envelope (0.95 -> 2.05s)
-  const flapP=smooth(clamp((S.tStage-.95)/1.10));
-  flapPivot.rotation.x=-flapP*3.11;flapPivot.position.z=lerp(.052,-.038,flapP);
-  // 4. Embossed invitation card glides slowly and lovingly UP out of the torn pocket (1.80 -> 3.45s)
-  const cardP=smooth(clamp((S.tStage-1.80)/1.65));
-  letterCard.position.set(0,-.02+cardP*1.42,lerp(0,.15,smooth(clamp((cardP-.15)/.85))));
-  letterCard.rotation.x=-cardP*.05;letterGlow.material.opacity=Math.sin(cardP*Math.PI)*.74;
-  const envDist=Math.max(8.0,5.6/Math.min(camera.aspect,1.0));
-  setOrbitCam(0,.08+cardP*.58,0,lerp(envDist,envDist*.68,cardP),-S.yaw,S.pitch);
-  // 5. Begin velvety dark curtain crossfade at 3.15s BEFORE switching to Act 2 so transition is 100% seamless!
-  if(S.tStage>=3.15)document.body.classList.add('q-curtain');
-  if(S.tStage>=3.85){
+  // 3. Top flap unfolds 178° completely BEHIND the back plate (0.82 -> 1.75s)
+  const flapP=smooth(clamp((S.tStage-.82)/.93));
+  flapPivot.rotation.x=-flapP*3.10;flapPivot.position.z=lerp(.068,-.082,flapP);
+  // 4A. PURE VERTICAL EXTRACTION (1.50 -> 2.75s): ALL 6 keepsakes stay strictly inside pocket depth (z <= 0.006) until completely clear of the rim!
+  const pullP=smooth(clamp((S.tStage-1.50)/1.25));
+  // 4B. NEAT SYMMETRICAL FLAT-LAY PRESENTATION (2.70 -> 3.95s): empty envelope lowers while 6 curated keepsakes arrange cleanly!
+  const fanP=smooth(clamp((S.tStage-2.70)/1.25));
+  const cardY=lerp(-.08,1.98,pullP)-fanP*.72;
+  const cardZ=lerp(.006,.56,fanP);
+  letterCard.position.set(0,cardY,cardZ);
+  letterCard.rotation.x=-fanP*.03;
+  // Adapt horizontal fan spacing gracefully on narrow portrait phones vs wide screens!
+  const fanXScale=camera.aspect<.85?.58:1.0;
+  for(let i=0;i<KEEPSAKES.length;i++){
+   const k=KEEPSAKES[i];
+   const kPull=smooth(clamp((S.tStage-(1.55+i*.06))/1.15));
+   const kFan=smooth(clamp((S.tStage-(2.72+i*.07))/1.12));
+   const yOut=lerp(-.14,1.94,kPull);
+   k.m.position.set(lerp(0,k.tx*fanXScale,kFan),lerp(yOut,k.ty,kFan),lerp(k.z0,k.tz,kFan));
+   k.m.rotation.set(-kFan*.025,0,lerp(0,k.rz,kFan));
+  }
+  envShell.position.y=-fanP*1.58;
+  envShell.rotation.x=fanP*.20;
+  letterGlow.position.set(0,cardY,cardZ-.08);
+  letterGlow.material.opacity=Math.sin(clamp(pullP*.55+fanP*.45)*Math.PI)*.52;
+  const envDist=Math.max(innerHeight<=540?9.4:8.2,5.8/Math.min(camera.aspect,1.0));
+  setOrbitCam(0,.10+pullP*.95,0,lerp(envDist,envDist*.88,clamp(pullP*.4+fanP*.6)),-S.yaw,S.pitch);
+  // 5. Hold the tidy curated flat-lay clearly until 4.45s, then velvety crossfade into Act 2 at 5.15s!
+  if(S.tStage>=4.45)document.body.classList.add('q-curtain');
+  if(S.tStage>=5.15){
    envGroup.visible=false;setStage('quote');
    setTimeout(()=>{if(S.stage==='quote')document.body.classList.add('q-show')},420);
   }
@@ -2262,26 +2777,29 @@ function frame(now){
   updateBaubles(morphP);
   const baseSc=smooth(clamp((morphP-.42)/.58));
   treeBaseGroup.scale.setScalar(baseSc);treeBaseGroup.visible=baseSc>.01;
+  updateFestiveAir(baseSc);
   floorGlow.material.opacity=smooth(clamp((morphP-.35)/.65))*.32;
   const sl=smooth(clamp((morphP-.68)/.32));
   starGroup.scale.setScalar(1.12*sl);starHalo.material.opacity=.64*sl;starHalo.scale.setScalar(2.65);
   photoGroup.visible=false;
   if(isMorph&&S.tStage>=5.8){
-   setStage('tree');S.camPitchT=.06;S.camZoomT=1;S.camYT=CAM_PRESETS.orbit.y;S.camFovT=48;
+   setStage('tree');S.camPitchT=.06;S.camZoomT=1;S.camYT=CAM_PRESETS.orbit.y;S.camFovT=48;S.fwTimer=3.2;
    photoGroup.visible=true;sigbox.classList.add('draw');
-   burstFirework(0,yTop+2.2,-5,true,0,0);
-   launchFirework(-11.5,10.2,-18,true);launchFirework(11.5,10.6,-18,true);
+   launchMeteorShower(6,null,null,true);
   }
  }
- // ACT 5: Plump Rounded Purple Tree + Sculpted 3D Base + Realistic Fireworks + Silky Slideshow!
+ // ACT 5: Sculpted 9-Tier Purple Tree + Galaxy Ribbons + Andromeda Meteor Shower + 48 Shuffled Poetic Quotes!
  else if(S.stage==='tree'){
   U.uAppear.value=1;U.uMorph.value=1;U.uSkyGlow.value=1.08;U.uNebula.value=1.18;photoGroup.visible=true;
   S.explode=lerp(S.explode,S.explodeT,Math.min(1,dt*2.6));U.uExplode.value=S.explode;
   const solidVis=clamp(1-S.explode*1.45);
   updateBaubles(solidVis);
   treeBaseGroup.scale.setScalar(solidVis);treeBaseGroup.visible=solidVis>.01;
-  innerCoreMat.opacity=(.19+.05*Math.sin(T*1.9)+E.b*.08)*solidVis;
-  underGlow.material.opacity=(.44+.08*Math.sin(T*1.6)+E.m*.12)*solidVis;
+  updateFestiveAir(1-S.explode*.45);
+  tickWhispers(dt);
+  for(const ic of innerCoreSprites)ic.sp.material.opacity=ic.baseOp*(.88+.14*Math.sin(T*1.6)+E.b*.16)*solidVis;
+  for(const gl of treeGlints){const tw=Math.pow(.5+.5*Math.sin(T*gl.sp2+gl.ph),2.4);gl.sp.material.opacity=(.12+.76*tw)*solidVis;gl.sp.scale.setScalar(gl.sz*(.75+.45*tw))}
+  underGlow.material.opacity=(.36+.06*Math.sin(T*1.6)+E.m*.10)*solidVis;
   floorGlow.material.opacity=(.32+.06*Math.sin(T*1.6)+E.b*.12)*(1-S.explode*.7);
   S.halo=lerp(S.halo,S.haloT,Math.min(1,dt*3.8));U.uHalo.value=S.halo;
   // Automatic 3D Memory Slideshow (auto-flips at 2.1s, advances every 4.5s)
@@ -2290,13 +2808,11 @@ function frame(now){
    if(S.slideT>=2.1&&S.focus.flT<.5){S.focus.flT=1;chime(S.focus.id,.07)}
    if(S.slideT>=4.5){S.slideT=0;stepFocus(1)}
   }
+  // Serene Ambient Andromeda Meteors (1 delicate razor-fine shooting star every 4.6-7.2s)
   S.fwTimer-=dt;
   if(S.fwTimer<=0){
-   S.fwTimer=3.4+rnd()*2.8;
-   camera.getWorldDirection(_d);_r.set(1,0,0).applyQuaternion(camera.quaternion);
-   const side=(rnd()<.5?-1:1)*(7.5+rnd()*11.5);
-   const p=_p.copy(camera.position).addScaledVector(_d,28+rnd()*6).addScaledVector(_r,side);
-   launchFirework(p.x,6.5+rnd()*7.5,p.z,true);
+   S.fwTimer=4.6+rnd()*2.6;
+   spawnMeteor(null,null,rnd()<.25);
   }
   if(S.camMode==='cinema'&&!S.camManual){
    S.cinemaT+=dt*.18;
@@ -2329,17 +2845,21 @@ function frame(now){
   starHalo.material.opacity=.64*(1-S.explode*.85);starHalo.scale.setScalar(2.65*(1+.06*Math.sin(T*2)+E.m*.3));starHalo.material.rotation=T*.18;
 
   for(const it of photoItems){
-   const a=it.ang+T*.072,r=it.orbR+S.halo*2.6+S.explode*4.2,ox=Math.cos(a)*r,oz=Math.sin(a)*r,oy=it.yOff+Math.sin(T*.85+it.id)*.22-S.halo*.35;
+   const a=it.ang+T*.072,r=it.orbR+S.halo*2.6+S.explode*4.2,ox=Math.cos(a)*r,oz=Math.sin(a)*r,oy=it.yOff+Math.sin(T*.85+it.id)*.24-S.halo*.35;
    it.cur.set(ox,oy,oz);it.obj.position.copy(it.cur);
-   it.obj.quaternion.setFromEuler(_e.set(0,Math.atan2(ox,oz),0,'YXZ'));
+   // ALWAYS softly face the camera with gentle floating tilt so every orbiting photo is crystal-clear at a glance!
+   _q2.setFromEuler(_e.set(Math.sin(T*.9+it.id)*.05,Math.cos(T*.75+it.id)*.12,Math.sin(T*.65+it.id)*.04));
+   it.obj.quaternion.copy(FQ).multiply(_q2);
    const isHov=G.hover===it&&!S.focus;
-   let sc=(1.0+S.halo*.16)*(isHov?1.22:1.0);
-   // Silky damped ease for opening, flipping, and returning cards!
+   let sc=(1.0+S.halo*.16)*(isHov?1.18:1.0);
+   // Aspect-aware focused scale so landscape & portrait cards both fit the viewport harmoniously!
+   const th=Math.tan(camera.fov*Math.PI/360),vh=2*6.4*th,shortL=innerHeight<=540&&camera.aspect>1.3;
+   const fsc=Math.min(vh*camera.aspect*(shortL?.32:.44)/it.wW,vh*(shortL?.56:.44)/it.wH);
    it.f+=(it.ft-it.f)*Math.min(1,dt*8.2);it.fl+=(it.flT*Math.PI-it.fl)*Math.min(1,dt*8.5);
    if(it.f>.002){
     const ef=smooth(clamp(it.f));
     it.obj.position.lerp(FP,ef);_q2.setFromAxisAngle(_Y,it.fl);_q.copy(FQ).multiply(_q2);it.obj.quaternion.slerp(_q,ef);
-    sc=lerp(sc,S.fsc,ef);
+    sc=lerp(sc,fsc,ef);
    }
    it.obj.scale.setScalar(sc);
   }
@@ -2347,6 +2867,7 @@ function frame(now){
 
  U.uT.value=T;U.uBass.value=E.b;U.uMid.value=E.m;U.uHigh.value=E.h;
  updFireworks(dt);
+ updMeteors(dt);
  composer.render();
 }
 requestAnimationFrame(frame);
